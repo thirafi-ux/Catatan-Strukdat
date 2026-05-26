@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Queue & Deque - Struktur Data FIFO | Antrian, Circular Queue, Priority Queue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b5cf6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(139,92,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #ede9fe;
+      color: #7c3aed;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #8b5cf6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #7c3aed;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #8b5cf6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #8b5cf6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #8b5cf6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #7c3aed;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-queue"></i> Queue & Deque: Struktur Data FIFO</h1>
+    <p>Materi lengkap Queue (antrian) dan Deque (Double Ended Queue) dari dasar hingga mahir. Dilengkapi implementasi, Circular Queue, Priority Queue, analisis kompleksitas, dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> FIFO</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Circular Queue</span>
+      <span class="tag"><i class="fas fa-chart-simple"></i> Priority Queue</span>
+      <span class="tag"><i class="fas fa-code"></i> Deque</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Queue</a>
+        <a href="#operasi"><i class="fas fa-tools"></i> Operasi Dasar</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Queue</a>
+        <a href="#circular"><i class="fas fa-sync-alt"></i> Circular Queue</a>
+        <a href="#priority"><i class="fas fa-star"></i> Priority Queue</a>
+        <a href="#deque"><i class="fas fa-arrows-alt-h"></i> Deque</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-line"></i> Kompleksitas</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian Queue -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Queue</h2>
+        <p><strong>Queue (Antrian)</strong> adalah struktur data linear yang bekerja dengan prinsip <strong>FIFO (First In First Out)</strong> — elemen yang pertama masuk akan pertama kali keluar. Sama seperti antrian di kehidupan nyata.</p>
+        <div class="diagram">
+        Ilustrasi Queue:
+        ┌─────────────────────────────────────┐
+        │  Keluar  ←  [10]  [20]  [30]  [40]  ←  Masuk  │
+        │  (Dequeue)     Front         Rear   (Enqueue) │
+        └─────────────────────────────────────┘
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Analogi Dunia Nyata:</strong> Antrian di bank, antrian tiket bioskop, antrian SPBU, call center, printer spooling.</div>
+          <div class="info-card"><strong>📌 Prinsip FIFO:</strong> Orang yang datang pertama dilayani pertama, yang datang kemudian menunggu di belakang.</div>
+        </div>
+      </div>
+
+      <!-- 2. Operasi Dasar -->
+      <div id="operasi" class="card-module">
+        <h2><i class="fas fa-tools"></i> 2. Operasi Dasar Queue</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>🔹 Enqueue</strong><br>Menambahkan elemen ke belakang antrian (rear).<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 Dequeue</strong><br>Menghapus elemen dari depan antrian (front).<br>Kompleksitas: O(1) dengan implementasi yang tepat</div>
+          <div class="info-card"><strong>🔹 Front / Peek</strong><br>Melihat elemen paling depan tanpa menghapus.<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 isEmpty</strong><br>Memeriksa apakah queue kosong.<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 Size</strong><br>Menghitung jumlah elemen dalam queue.<br>Kompleksitas: O(1) atau O(n) tergantung implementasi</div>
+        </div>
+        <div class="diagram">
+        Operasi pada Queue:
+        Sebelum:  Front→[10, 20, 30]←Rear
+        
+        Enqueue(40): Front→[10, 20, 30, 40]←Rear
+        Dequeue():   Front→[20, 30, 40]←Rear  (10 dihapus)
+        </div>
+      </div>
+
+      <!-- 3. Implementasi Queue -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 3. Implementasi Queue dengan Python</h2>
+        
+        <h3>Method 1: Menggunakan List (Kurang Efisien)</h3>
+        <div class="code-block">
+class QueueList:
+    def __init__(self):
+        self.items = []
+    
+    def enqueue(self, item):
+        self.items.append(item)  # O(1) amortized
+    
+    def dequeue(self):
+        if not self.is_empty():
+            return self.items.pop(0)  # O(n) - lambat!
+        return None
+    
+    def front(self):
+        if not self.is_empty():
+            return self.items[0]
+        return None
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+    
+    def display(self):
+        print("Front →", self.items, "← Rear")
+
+# Kelemahan: pop(0) menggeser semua elemen O(n)
+        </div>
+
+        <h3>Method 2: Menggunakan collections.deque (Rekomendasi)</h3>
+        <div class="code-block">
+from collections import deque
+
+class QueueDeque:
+    def __init__(self):
+        self.items = deque()
+    
+    def enqueue(self, item):
+        self.items.append(item)  # O(1)
+    
+    def dequeue(self):
+        if not self.is_empty():
+            return self.items.popleft()  # O(1)
+        return None
+    
+    def front(self):
+        if not self.is_empty():
+            return self.items[0]
+        return None
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+    
+    def display(self):
+        print("Front →", list(self.items), "← Rear")
+
+# Kelebihan: popleft() O(1), sangat efisien!
+        </div>
+
+        <h3>Method 3: Queue dengan Linked List</h3>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class QueueLinkedList:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+        self._size = 0
+    
+    def enqueue(self, item):
+        new_node = Node(item)
+        if self.rear is None:
+            self.front = self.rear = new_node
+        else:
+            self.rear.next = new_node
+            self.rear = new_node
+        self._size += 1
+    
+    def dequeue(self):
+        if self.is_empty():
+            return None
+        data = self.front.data
+        self.front = self.front.next
+        if self.front is None:
+            self.rear = None
+        self._size -= 1
+        return data
+    
+    def front(self):
+        return self.front.data if self.front else None
+    
+    def is_empty(self):
+        return self.front is None
+    
+    def size(self):
+        return self._size
+
+# Kelebihan: dynamic size, semua operasi O(1)
+        </div>
+      </div>
+
+      <!-- 4. Circular Queue -->
+      <div id="circular" class="card-module">
+        <h2><i class="fas fa-sync-alt"></i> 4. Circular Queue (Antrian Melingkar)</h2>
+        <p><strong>Circular Queue</strong> adalah implementasi queue yang menggunakan array dengan konsep melingkar untuk memanfaatkan ruang yang tersedia secara efisien. Menghindari masalah "wasted space" pada queue biasa.</p>
+        <div class="diagram">
+        Circular Queue dengan kapasitas 5:
+        Indeks:  0    1    2    3    4
+        Awal:   [10, 20, 30, 40, 50]
+                 F              R
+        
+        Setelah dequeue 2x:
+        Indeks:  0    1    2    3    4
+                [_, _, 30, 40, 50]
+                       F       R
+        
+        Enqueue 60, 70:
+        Indeks:  0    1    2    3    4
+                [70, _, 30, 40, 50]
+                       F       R (R kembali ke 0)
+        </div>
+        <div class="code-block">
+class CircularQueue:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.queue = [None] * capacity
+        self.front = -1
+        self.rear = -1
+    
+    def enqueue(self, data):
+        if self.is_full():
+            print("Queue Penuh!")
+            return
+        
+        if self.front == -1:  # Queue kosong
+            self.front = 0
+        
+        # Rumus circular: (rear + 1) % capacity
+        self.rear = (self.rear + 1) % self.capacity
+        self.queue[self.rear] = data
+    
+    def dequeue(self):
+        if self.is_empty():
+            print("Queue Kosong!")
+            return None
+        
+        data = self.queue[self.front]
+        
+        if self.front == self.rear:  # Hanya satu elemen
+            self.front = self.rear = -1
+        else:
+            self.front = (self.front + 1) % self.capacity
+        
+        return data
+    
+    def is_empty(self):
+        return self.front == -1
+    
+    def is_full(self):
+        return (self.rear + 1) % self.capacity == self.front
+    
+    def display(self):
+        if self.is_empty():
+            print("Queue Kosong")
+            return
+        
+        i = self.front
+        while True:
+            print(self.queue[i], end=" ")
+            if i == self.rear:
+                break
+            i = (i + 1) % self.capacity
+        print()
+
+# Contoh penggunaan
+cq = CircularQueue(5)
+for i in range(1, 6):
+    cq.enqueue(i * 10)
+cq.display()  # 10 20 30 40 50
+cq.dequeue()
+cq.dequeue()
+cq.enqueue(60)
+cq.enqueue(70)
+cq.display()  # 30 40 50 60 70
+        </div>
+      </div>
+
+      <!-- 5. Priority Queue -->
+      <div id="priority" class="card-module">
+        <h2><i class="fas fa-star"></i> 5. Priority Queue (Antrian Prioritas)</h2>
+        <p><strong>Priority Queue</strong> adalah queue di mana setiap elemen memiliki prioritas. Elemen dengan prioritas tertinggi (nilai terkecil untuk min-heap) akan keluar terlebih dahulu, bukan berdasarkan FIFO.</p>
+        <div class="diagram">
+        Contoh Priority Queue (prioritas: 1 tertinggi):
+        Data masuk: (A,3), (B,1), (C,2)
+        Urutan keluar: B (prioritas1), C (prioritas2), A (prioritas3)
+        </div>
+        <div class="code-block">
+import heapq
+
+class PriorityQueue:
+    def __init__(self):
+        self.heap = []
+    
+    def enqueue(self, item, priority):
+        # heapq menggunakan min-heap (nilai kecil = prioritas tinggi)
+        heapq.heappush(self.heap, (priority, item))
+    
+    def dequeue(self):
+        if not self.is_empty():
+            return heapq.heappop(self.heap)[1]
+        return None
+    
+    def front(self):
+        if not self.is_empty():
+            return self.heap[0][1]
+        return None
+    
+    def is_empty(self):
+        return len(self.heap) == 0
+    
+    def size(self):
+        return len(self.heap)
+
+# Contoh penggunaan
+pq = PriorityQueue()
+pq.enqueue("Pasien Biasa", 3)
+pq.enqueue("Pasien Darurat", 1)
+pq.enqueue("Pasien Anak", 2)
+
+print(pq.dequeue())  # Pasien Darurat
+print(pq.dequeue())  # Pasien Anak
+print(pq.dequeue())  # Pasien Biasa
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>🏥 Contoh Penggunaan Priority Queue:</strong> Rumah sakit (pasien darurat didahulukan), CPU scheduling, Dijkstra algorithm, Huffman coding.</div>
+          <div class="info-card"><strong>⏱️ Kompleksitas:</strong> Enqueue O(log n), Dequeue O(log n) — menggunakan binary heap.</div>
+        </div>
+      </div>
+
+      <!-- 6. Deque (Double Ended Queue) -->
+      <div id="deque" class="card-module">
+        <h2><i class="fas fa-arrows-alt-h"></i> 6. Deque (Double Ended Queue)</h2>
+        <p><strong>Deque</strong> adalah struktur data yang memungkinkan penambahan dan penghapusan elemen dari kedua ujung (depan dan belakang).</p>
+        <div class="diagram">
+        Deque: Bisa masuk/keluar dari kedua sisi
+        
+        ← [10]  [20]  [30]  [40] →
+           ↑                    ↑
+        (depan)              (belakang)
+        
+        Operasi: append(), appendleft(), pop(), popleft()
+        </div>
+        <div class="code-block">
+from collections import deque
+
+# Membuat deque
+dq = deque([10, 20, 30])
+
+# Operasi di belakang (kanan)
+dq.append(40)        # [10, 20, 30, 40]
+dq.pop()             # menghapus 40 → [10, 20, 30]
+
+# Operasi di depan (kiri)
+dq.appendleft(5)     # [5, 10, 20, 30]
+dq.popleft()         # menghapus 5 → [10, 20, 30]
+
+# Operasi lainnya
+dq.extend([40, 50])          # [10, 20, 30, 40, 50]
+dq.extendleft([5, 0])        # [0, 5, 10, 20, 30, 40, 50]
+dq.rotate(2)                 # rotasi ke kanan: [40, 50, 0, 5, 10, 20, 30]
+dq.rotate(-2)                # rotasi ke kiri
+
+print(dq[0])      # akses indeks O(1)
+print(dq[-1])     # akses indeks O(1)
+
+# Membatasi ukuran deque (maxlen)
+dq_limit = deque(maxlen=3)
+dq_limit.extend([1, 2, 3, 4])  # hanya [2, 3, 4] yang tersisa (1 dihapus otomatis)
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan Deque:</strong> Semua operasi O(1), thread-safe, memory efficient.</div>
+          <div class="info-card"><strong>📌 Penggunaan Deque:</strong> Sliding window algorithm, palindrome checker, task scheduling, undo/redo.</div>
+        </div>
+      </div>
+
+      <!-- 7. Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-chart-gantt"></i> 7. Perbandingan Queue vs Deque vs Priority Queue</h2>
+        <table>
+          <tr><th>Aspek</th><th>Queue Biasa</th><th>Deque</th><th>Priority Queue</th></tr>
+          <tr><td>Prinsip</th><td>FIFO</td><td>Double Ended</td><td>Berdasarkan Prioritas</td></tr>
+          <tr><td>Enqueue</th><td>O(1) di belakang</td><td>O(1) kedua sisi</td><td>O(log n)</td></tr>
+          <tr><td>Dequeue</th><td>O(1) di depan</td><td>O(1) kedua sisi</td><td>O(log n)</td></td>
+          <tr><td>Akses Acak</th><td>Tidak</td><td>Ya O(1)</td><td>Tidak</td></tr>
+          <tr><td>Implementasi</th><td>deque/linked list</td><td>collections.deque</td><td>heapq</td></tr>
+        </table>
+      </div>
+
+      <!-- 8. Kompleksitas -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 8. Kompleksitas Waktu</h2>
+        <table>
+          <tr><th>Operasi</th><th>List (pop(0))</th><th>collections.deque</th><th>Linked List Queue</th><th>Priority Queue (Heap)</th></tr>
+          <tr><td>Enqueue</td><td>O(1) amortized</td><td>O(1)</td><td>O(1)</td><td>O(log n)</td></tr>
+          <tr><td>Dequeue</td><td>O(n) ⚠️</td><td>O(1) ✅</td><td>O(1) ✅</td><td>O(log n)</td></tr>
+          <tr><td>Peek Front</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>isEmpty</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Size</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr>
+        </table>
+        <div class="step-list">
+          <strong>⚠️ Catatan Penting:</strong> Jangan gunakan list dengan pop(0) untuk queue karena O(n)! Gunakan collections.deque untuk performa terbaik.
+        </div>
+      </div>
+
+      <!-- 9. Studi Kasus -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 9. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>🖨️ Printer Spooling:</strong> Dokumen yang dikirim pertama dicetak pertama (FIFO).</div>
+          <div class="info-card"><strong>💻 CPU Scheduling:</strong> Proses dalam antrian ready queue (Round Robin).</div>
+          <div class="info-card"><strong>📱 Messaging System:</strong> Pesan dalam antrian (RabbitMQ, Kafka).</div>
+          <div class="info-card"><strong>🌲 BFS Graph:</strong> Queue digunakan untuk Breadth-First Search.</div>
+          <div class="info-card"><strong>🏥 Rumah Sakit:</strong> Priority Queue untuk pasien darurat.</div>
+          <div class="info-card"><strong>🎮 Game:</strong> Queue untuk event handling, input processing.</div>
+        </div>
+      </div>
+
+      <!-- 10. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 10. Latihan Soal</h2>
+        <div class="step-list">
+          <strong>📝 Kerjakan soal-soal berikut:</strong><br><br>
+          1. Jika queue berisi [5, 10, 15, 20] (front=5), lakukan enqueue(25) lalu dequeue() dua kali. Berapa isi queue akhir?<br>
+          2. Implementasikan queue menggunakan dua stack!<br>
+          3. Circular queue dengan kapasitas 4. Setelah enqueue(1,2,3,4), lalu dequeue(), enqueue(5), dequeue(), enqueue(6). Gambarkan keadaan queue!<br>
+          4. Priority queue memiliki data: (A,2), (B,5), (C,1), (D,3). Urutan keluarnya?<br>
+          5. Apa perbedaan utama antara queue dan deque?
+        </div>
+      </div>
+
+      <!-- 11. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 11. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Prinsip kerja Queue adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. LIFO (Last In First Out)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. FIFO (First In First Out)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. FILO (First In Last Out)</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>2️⃣ Operasi menambah elemen ke queue disebut?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Enqueue</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Dequeue</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Push</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>3️⃣ Struktur data apa yang tepat untuk implementasi queue paling efisien di Python?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. list</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. tuple</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. collections.deque</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>4️⃣ Apa kepanjangan dari Deque?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Double Ended Queue</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Double Entry Queue</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Data Queue</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>5️⃣ Algoritma mana yang menggunakan Priority Queue?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Bubble Sort</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Dijkstra's Algorithm</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Linear Search</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 12. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 12. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: FIFO</strong></summary><p>Queue bekerja dengan prinsip First In First Out (yang pertama masuk pertama keluar).</p></details>
+        <details><summary><strong>✅ No 2: Enqueue</strong></summary><p>Enqueue = menambah elemen, Dequeue = menghapus elemen.</p></details>
+        <details><summary><strong>✅ No 3: collections.deque</strong></summary><p>deque menyediakan popleft() O(1), lebih efisien daripada list.</p></details>
+        <details><summary><strong>✅ No 4: Double Ended Queue</strong></summary><p>Deque memungkinkan operasi di kedua ujung (depan dan belakang).</p></details>
+        <details><summary><strong>✅ No 5: Dijkstra's Algorithm</strong></summary><p>Dijkstra menggunakan priority queue untuk memilih node dengan jarak terpendek.</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. Awal [5,10,15,20], enqueue(25)→[5,10,15,20,25], dequeue()→[10,15,20,25], dequeue()→[15,20,25]<br>
+        2. Queue dengan 2 stack: enqueue push ke stack1, dequeue pop dari stack2 (jika kosong, pindahkan semua stack1 ke stack2)<br>
+        3. Circular queue: [1,2,3,4] → dequeue → [_,2,3,4] → enqueue(5) → [5,2,3,4] → dequeue → [5,_,3,4] → enqueue(6) → [5,6,3,4]<br>
+        4. Urutan: C (prioritas1), A (2), D (3), B (5)<br>
+        5. Queue: operasi hanya di satu sisi (FIFO), Deque: operasi di kedua sisi (kiri dan kanan).</p>
+      </div>
+      <footer><i class="fas fa-queue"></i> Queue & Deque - Struktur Data FIFO | Referensi W3School, GeeksforGeeks, & Python Documentation</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>

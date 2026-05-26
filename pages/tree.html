@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tree - Struktur Data Hierarki | Binary Tree, BST, Traversal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-tree"></i> Tree: Struktur Data Hierarki</h1>
+    <p>Materi lengkap Tree dari dasar hingga mahir: Binary Tree, Binary Search Tree (BST), Tree Traversal, AVL Tree, Heap, dan implementasi kode. Referensi dari W3School & GeeksforGeeks.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-code-branch"></i> Binary Tree</span>
+      <span class="tag"><i class="fas fa-search"></i> BST</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> O(log n)</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Tree</a>
+        <a href="#terminologi"><i class="fas fa-graduation-cap"></i> Terminologi</a>
+        <a href="#binary-tree"><i class="fas fa-code-branch"></i> Binary Tree</a>
+        <a href="#jenis-binary"><i class="fas fa-diagram-project"></i> Jenis Binary Tree</a>
+        <a href="#traversal"><i class="fas fa-route"></i> Tree Traversal</a>
+        <a href="#bst"><i class="fas fa-search"></i> Binary Search Tree</a>
+        <a href="#bst-operasi"><i class="fas fa-tools"></i> Operasi BST</a>
+        <a href="#avl"><i class="fas fa-balance-scale"></i> AVL Tree</a>
+        <a href="#heap"><i class="fas fa-chart-simple"></i> Heap Tree</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-line"></i> Kompleksitas</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Tree</h2>
+        <p><strong>Tree</strong> adalah struktur data non-linear yang merepresentasikan hubungan hierarki (bertingkat) antara elemen-elemen data. Berbeda dengan array atau linked list yang linear, tree memiliki cabang-cabang.</p>
+        <div class="diagram">
+        Simpul Akar (Root):     A
+                             /   \
+          Cabang (Branch):   B     C
+                           / \     \
+          Daun (Leaf):     D   E     F
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Referensi W3School:</strong> Tree adalah struktur data yang terdiri dari node-node yang terhubung dengan hubungan parent-child.</div>
+          <div class="info-card"><strong>📌 Referensi GeeksforGeeks:</strong> Tree adalah struktur data non-linear yang sangat berguna untuk data hierarki seperti struktur folder, organisasi perusahaan, dll.</div>
+        </div>
+      </div>
+
+      <!-- 2. Terminologi -->
+      <div id="terminologi" class="card-module">
+        <h2><i class="fas fa-graduation-cap"></i> 2. Terminologi Tree</h2>
+        <ul>
+          <li><strong>Root (Akar)</strong> → Node paling atas, tidak memiliki parent.</li>
+          <li><strong>Parent (Induk)</strong> → Node yang memiliki child/children.</li>
+          <li><strong>Child (Anak)</strong> → Node yang memiliki parent.</li>
+          <li><strong>Sibling (Saudara)</strong> → Node dengan parent yang sama.</li>
+          <li><strong>Leaf (Daun)</strong> → Node yang tidak memiliki child.</li>
+          <li><strong>Internal Node</strong> → Node yang memiliki minimal satu child.</li>
+          <li><strong>Subtree</strong> → Bagian dari tree yang merupakan tree lengkap.</li>
+          <li><strong>Level</strong> → Tingkatan node (Root level 0).</li>
+          <li><strong>Height (Tinggi)</strong> → Jumlah edge dari node terdalam ke root.</li>
+          <li><strong>Depth (Kedalaman)</strong> → Jumlah edge dari root ke node.</li>
+        </ul>
+        <div class="step-list">
+          <strong>📊 Contoh Level & Height:</strong><br>
+                    A (level 0)
+                   / \
+                  B   C (level 1)
+                 / \   \
+                D   E   F (level 2)<br>
+          Height tree = 2, Depth node D = 2
+        </div>
+      </div>
+
+      <!-- 3. Binary Tree -->
+      <div id="binary-tree" class="card-module">
+        <h2><i class="fas fa-code-branch"></i> 3. Binary Tree (Pohon Biner)</h2>
+        <p><strong>Binary Tree</strong> adalah tree di mana setiap node maksimal memiliki 2 child (left child dan right child).</p>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None   # anak kiri
+        self.right = None  # anak kanan
+        </div>
+        <div class="diagram">
+        Representasi Binary Tree:
+              10
+            /    \
+           5      15
+          / \       \
+         3   7      20
+        </div>
+      </div>
+
+      <!-- 4. Jenis Binary Tree -->
+      <div id="jenis-binary" class="card-module">
+        <h2><i class="fas fa-diagram-project"></i> 4. Jenis-jenis Binary Tree</h2>
+        <h3>Full Binary Tree (Pohon Biner Penuh)</h3>
+        <p>Setiap node memiliki 0 atau 2 child.</p>
+        <div class="diagram">      A
+            / \
+           B   C
+          / \
+         D   E</div>
+        
+        <h3>Complete Binary Tree (Pohon Biner Lengkap)</h3>
+        <p>Semua level terisi penuh kecuali mungkin level terakhir, dan semua node berada di posisi paling kiri.</p>
+        
+        <h3>Perfect Binary Tree (Pohon Biner Sempurna)</h3>
+        <p>Semua node internal memiliki 2 child dan semua leaf berada di level yang sama.</p>
+        <div class="diagram">        A
+            /   \
+           B     C
+          / \   / \
+         D   E F   G</div>
+        
+        <h3>Skewed Tree (Pohon Miring)</h3>
+        <p>Semua node hanya memiliki satu child (seperti linked list).</p>
+        <div class="diagram">A → B → C → D → None</div>
+      </div>
+
+      <!-- 5. Tree Traversal -->
+      <div id="traversal" class="card-module">
+        <h2><i class="fas fa-route"></i> 5. Tree Traversal (Cara Mengunjungi Node)</h2>
+        <p>Traversal adalah proses mengunjungi semua node dalam tree. Ada 4 jenis traversal utama:</p>
+        
+        <div class="diagram">
+        Contoh Tree:
+               A
+             /   \
+            B     C
+           / \     \
+          D   E     F
+        </div>
+        
+        <h3>Preorder (Root → Left → Right)</h3>
+        <div class="code-block">def preorder(node):
+    if node:
+        print(node.data)
+        preorder(node.left)
+        preorder(node.right)</div>
+        <p>Hasil: <strong>A → B → D → E → C → F</strong></p>
+        
+        <h3>Inorder (Left → Root → Right)</h3>
+        <div class="code-block">def inorder(node):
+    if node:
+        inorder(node.left)
+        print(node.data)
+        inorder(node.right)</div>
+        <p>Hasil: <strong>D → B → E → A → C → F</strong> (untuk BST, ini menghasilkan urutan terurut)</p>
+        
+        <h3>Postorder (Left → Right → Root)</h3>
+        <div class="code-block">def postorder(node):
+    if node:
+        postorder(node.left)
+        postorder(node.right)
+        print(node.data)</div>
+        <p>Hasil: <strong>D → E → B → F → C → A</strong></p>
+        
+        <h3>Level Order (BFS - Breadth First Search)</h3>
+        <p>Kunjungi node per level dari atas ke bawah, kiri ke kanan.</p>
+        <p>Hasil: <strong>A → B → C → D → E → F</strong></p>
+      </div>
+
+      <!-- 6. Binary Search Tree -->
+      <div id="bst" class="card-module">
+        <h2><i class="fas fa-search"></i> 6. Binary Search Tree (BST)</h2>
+        <p><strong>Binary Search Tree</strong> adalah Binary Tree dengan aturan khusus: <strong>Left child < Parent < Right child</strong> untuk semua node.</p>
+        <div class="diagram">
+        Contoh BST yang valid:
+                30
+               /  \
+              5    40
+             / \     \
+            2   25    50
+               /
+              19
+        </div>
+        <div class="step-list">
+          <strong>✅ Keunggulan BST:</strong><br>
+          • Pencarian sangat cepat O(log n) rata-rata<br>
+          • Insert dan delete efisien<br>
+          • Inorder traversal menghasilkan data terurut
+        </div>
+      </div>
+
+      <!-- 7. Operasi BST -->
+      <div id="bst-operasi" class="card-module">
+        <h2><i class="fas fa-tools"></i> 7. Operasi Binary Search Tree</h2>
+        
+        <h3>Search (Pencarian)</h3>
+        <div class="code-block">
+def search(root, key):
+    if root is None or root.data == key:
+        return root
+    if key < root.data:
+        return search(root.left, key)
+    return search(root.right, key)</div>
+        
+        <h3>Insert (Penambahan)</h3>
+        <div class="code-block">
+def insert(root, data):
+    if root is None:
+        return Node(data)
+    if data < root.data:
+        root.left = insert(root.left, data)
+    else:
+        root.right = insert(root.right, data)
+    return root</div>
+        
+        <h3>Delete (Penghapusan)</h3>
+        <p>3 kasus dalam delete BST:</p>
+        <ul>
+          <li><strong>Kasus 1:</strong> Node tidak punya child → langsung hapus</li>
+          <li><strong>Kasus 2:</strong> Node punya 1 child → ganti dengan child tersebut</li>
+          <li><strong>Kasus 3:</strong> Node punya 2 child → cari inorder successor (nilai terkecil di subtree kanan) atau inorder predecessor</li>
+        </ul>
+      </div>
+
+      <!-- 8. AVL Tree -->
+      <div id="avl" class="card-module">
+        <h2><i class="fas fa-balance-scale"></i> 8. AVL Tree (Self-Balancing Tree)</h2>
+        <p><strong>AVL Tree</strong> adalah Binary Search Tree yang menjaga keseimbangan tinggi (balance factor) antara subtree kiri dan kanan. Balance factor = height(left) - height(right) ∈ {-1,0,1}.</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>🔄 Rotasi AVL:</strong> Left Rotation, Right Rotation, Left-Right Rotation, Right-Left Rotation.</div>
+          <div class="info-card"><strong>⏱️ Kompleksitas AVL:</strong> Search, Insert, Delete selalu O(log n) (tidak ada worst-case O(n) seperti BST biasa).</div>
+        </div>
+      </div>
+
+      <!-- 9. Heap Tree -->
+      <div id="heap" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 9. Heap Tree (Min Heap & Max Heap)</h2>
+        <p><strong>Heap</strong> adalah Binary Tree lengkap dengan properti:</p>
+        <ul>
+          <li><strong>Max Heap:</strong> Parent node ≥ child nodes (nilai terbesar di root)</li>
+          <li><strong>Min Heap:</strong> Parent node ≤ child nodes (nilai terkecil di root)</li>
+        </ul>
+        <div class="diagram">
+        Max Heap:
+              50
+            /    \
+           30     40
+          /  \   /
+         20  10 35
+        </div>
+        <p>Heap digunakan untuk implementasi <strong>Priority Queue</strong> dan algoritma <strong>Heap Sort</strong>.</p>
+      </div>
+
+      <!-- 10. Implementasi Kode Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 10. Implementasi BST (Python)</h2>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+    
+    def insert(self, data):
+        self.root = self._insert(self.root, data)
+    
+    def _insert(self, node, data):
+        if node is None:
+            return Node(data)
+        if data < node.data:
+            node.left = self._insert(node.left, data)
+        else:
+            node.right = self._insert(node.right, data)
+        return node
+    
+    def search(self, data):
+        return self._search(self.root, data)
+    
+    def _search(self, node, data):
+        if node is None or node.data == data:
+            return node
+        if data < node.data:
+            return self._search(node.left, data)
+        return self._search(node.right, data)
+    
+    def inorder(self):
+        self._inorder(self.root)
+        print()
+    
+    def _inorder(self, node):
+        if node:
+            self._inorder(node.left)
+            print(node.data, end=" ")
+            self._inorder(node.right)
+    
+    def preorder(self):
+        self._preorder(self.root)
+        print()
+    
+    def _preorder(self, node):
+        if node:
+            print(node.data, end=" ")
+            self._preorder(node.left)
+            self._preorder(node.right)
+    
+    def postorder(self):
+        self._postorder(self.root)
+        print()
+    
+    def _postorder(self, node):
+        if node:
+            self._postorder(node.left)
+            self._postorder(node.right)
+            print(node.data, end=" ")
+
+# Contoh penggunaan
+bst = BST()
+values = [30, 5, 40, 2, 25, 50, 19]
+for v in values:
+    bst.insert(v)
+
+print("Inorder (terurut):", end=" ")
+bst.inorder()  # 2 5 19 25 30 40 50
+
+print("Preorder:", end=" ")
+bst.preorder() # 30 5 2 25 19 40 50
+
+print("Postorder:", end=" ")
+bst.postorder() # 2 19 25 5 50 40 30
+        </div>
+      </div>
+
+      <!-- 11. Kompleksitas Waktu -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 11. Kompleksitas Waktu</h2>
+        <table>
+          <tr><th>Operasi</th><th>Binary Tree (rata2)</th><th>BST (rata2)</th><th>BST (worst)</th><th>AVL Tree</th></tr>
+          <tr><td>Search</td><td>O(n)</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+          <tr><td>Insert</td><td>O(1)*</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+          <tr><td>Delete</td><td>O(n)</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+          <tr><td>Traversal</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+        </table>
+        <p class="step-list">* Insert di Binary Tree tanpa aturan tertentu hanya O(1) untuk menambah leaf di posisi manapun.</p>
+      </div>
+
+      <!-- 12. Studi Kasus -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 12. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>📂 File System:</strong> Struktur folder dan file pada komputer.</div>
+          <div class="info-card"><strong>🔍 Database Indexing:</strong> B-Tree digunakan di MySQL/PostgreSQL.</div>
+          <div class="info-card"><strong>🌐 HTML DOM:</strong> Representasi dokumen HTML sebagai pohon.</div>
+          <div class="info-card"><strong>♟️ AI & Game:</strong> Decision tree, game tree (chess).</div>
+          <div class="info-card"><strong>📊 Compiler:</strong> Parse tree / AST (Abstract Syntax Tree).</div>
+          <div class="info-card"><strong>🗺️ GPS/Routing:</strong> Shortest path tree (Dijkstra).</div>
+        </div>
+      </div>
+
+      <!-- 13. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 13. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol>
+            <li>Buat BST dari data: [50, 30, 70, 20, 40, 60, 80]. Gambarkan tree-nya!</li>
+            <li>Tuliskan hasil Preorder, Inorder, dan Postorder dari tree tersebut!</li>
+            <li>Jelaskan perbedaan antara Binary Tree dan Binary Search Tree!</li>
+            <li>Mengapa AVL Tree diperlukan meskipun BST sudah ada?</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 14. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 14. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Apa yang dimaksud dengan Root pada Tree?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Node paling bawah</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Node paling atas (akar)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Node tanpa child</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>2️⃣ Pada Binary Search Tree, manakah pernyataan yang benar?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Left < Parent < Right</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Parent < Left < Right</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Left > Parent > Right</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>3️⃣ Traversal manakah yang menghasilkan data terurut pada BST?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Preorder</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Inorder</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Postorder</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>4️⃣ Kompleksitas rata-rata search pada BST adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. O(log n)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. O(n²)</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>5️⃣ Keunggulan utama AVL Tree dibanding BST biasa adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Lebih mudah diimplementasikan</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Self-balancing → O(log n) terjamin</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Tidak perlu traversal</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 15. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 15. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: Node paling atas (Root)</strong></summary><p>Root adalah node teratas dalam tree, tidak memiliki parent.</p></details>
+        <details><summary><strong>✅ No 2: Left < Parent < Right</strong></summary><p>Ini adalah properti utama Binary Search Tree.</p></details>
+        <details><summary><strong>✅ No 3: Inorder</strong></summary><p>Inorder traversal mengunjungi left → root → right, menghasilkan data terurut.</p></details>
+        <details><summary><strong>✅ No 4: O(log n)</strong></summary><p>BST rata-rata membagi data menjadi setengah setiap langkah.</p></details>
+        <details><summary><strong>✅ No 5: Self-balancing → O(log n) terjamin</strong></summary><p>AVL Tree menjaga keseimbangan sehingga worst-case tetap O(log n).</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. BST: 50 sebagai root, left:30(20,40), right:70(60,80)<br>
+        2. Preorder: 50,30,20,40,70,60,80 | Inorder: 20,30,40,50,60,70,80 | Postorder: 20,40,30,60,80,70,50<br>
+        3. BST memiliki aturan pengurutan, Binary Tree tidak<br>
+        4. AVL Tree menjaga keseimbangan untuk menghindari worst-case O(n) pada BST miring.</p>
+      </div>
+      <footer><i class="fas fa-tree"></i> Tree - Struktur Data Hierarki | Referensi W3School & GeeksforGeeks</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>

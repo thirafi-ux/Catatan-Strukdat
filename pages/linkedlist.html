@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Linked List - Struktur Data Lengkap | Singly, Doubly, Circular</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 1rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-link"></i> Linked List: Struktur Data Dinamis</h1>
+    <p>Materi lengkap Linked List dari dasar hingga mahir: Singly, Doubly, Circular Linked List. Dilengkapi operasi (insert, delete, search, traversal, reverse), implementasi kode, dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-code-branch"></i> Singly</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Doubly</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Circular</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> O(1) Insert/Delete</span>
+      <span class="tag"><i class="fas fa-python"></i> Python/JS</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian</a>
+        <a href="#komponen"><i class="fas fa-cubes"></i> Komponen</a>
+        <a href="#jenis"><i class="fas fa-diagram-project"></i> Jenis Linked List</a>
+        <a href="#operasi"><i class="fas fa-tools"></i> Operasi Dasar</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Kode</a>
+        <a href="#reverse"><i class="fas fa-arrow-rotate-left"></i> Reverse Linked List</a>
+        <a href="#perbandingan"><i class="fas fa-chart-simple"></i> Array vs Linked List</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-line"></i> Kompleksitas</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Linked List</h2>
+        <p><strong>Linked List</strong> adalah struktur data linear yang terdiri dari kumpulan <strong>node</strong> (simpul) yang saling terhubung melalui <strong>pointer</strong> (penunjuk). Berbeda dengan array, node-node dalam linked list tidak harus berada di lokasi memori yang berurutan.</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Referensi W3School:</strong> Linked List adalah struktur data dinamis yang dapat bertambah dan berkurang ukurannya saat runtime.</div>
+          <div class="info-card"><strong>📌 Referensi GeeksforGeeks:</strong> Setiap node berisi data dan referensi ke node berikutnya.</div>
+        </div>
+        <div class="diagram">
+📊 Visual Sederhana: Head → [10|•] → [20|•] → [30|None]
+        </div>
+        <div class="step-list">
+          <strong>🎯 Keunggulan Linked List:</strong><br>
+          • Ukuran dinamis (tidak perlu menentukan ukuran awal)<br>
+          • Insert dan delete di awal O(1)<br>
+          • Efisien untuk memori yang tidak kontigu
+        </div>
+      </div>
+
+      <!-- 2. Komponen -->
+      <div id="komponen" class="card-module">
+        <h2><i class="fas fa-cubes"></i> 2. Komponen Linked List</h2>
+        <h3>Node</h3>
+        <p>Node adalah unit dasar Linked List yang terdiri dari:</p>
+        <ul>
+          <li><strong>Data</strong> → nilai yang disimpan</li>
+          <li><strong>Next (pointer)</strong> → alamat node berikutnya</li>
+        </ul>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None  # pointer ke node berikutnya
+        </div>
+        <h3>Head</h3>
+        <p>Head adalah pointer yang menunjuk ke node pertama dalam linked list. Jika head = None, berarti linked list kosong.</p>
+        <h3>Tail (opsional)</h3>
+        <p>Tail adalah pointer ke node terakhir, mempermudah operasi insert di akhir menjadi O(1).</p>
+      </div>
+
+      <!-- 3. Jenis Linked List -->
+      <div id="jenis" class="card-module">
+        <h2><i class="fas fa-diagram-project"></i> 3. Jenis Linked List</h2>
+        
+        <h3>Singly Linked List</h3>
+        <div class="diagram">Head → [10|•] → [20|•] → [30|None]</div>
+        <p>Setiap node hanya memiliki satu pointer (next). Hanya bisa traversal maju (forward).</p>
+        
+        <h3>Doubly Linked List</h3>
+        <div class="diagram">None ← [10|⇄] ⇄ [20|⇄] ⇄ [30|None]</div>
+        <p>Setiap node memiliki dua pointer: next (ke depan) dan prev (ke belakang). Bisa traversal maju dan mundur.</p>
+        
+        <h3>Circular Linked List</h3>
+        <div class="diagram">
+Head → [10|•] → [20|•] → [30|•] ┐
+         ↑_________________________↓
+        </div>
+        <p>Node terakhir menunjuk kembali ke head. Tidak ada None. Bisa Singly atau Doubly Circular.</p>
+      </div>
+
+      <!-- 4. Operasi Dasar -->
+      <div id="operasi" class="card-module">
+        <h2><i class="fas fa-tools"></i> 4. Operasi Dasar Linked List</h2>
+        
+        <h3>Insert di Awal (Add First)</h3>
+        <div class="code-block">
+def add_first(self, data):
+    new_node = Node(data)
+    new_node.next = self.head
+    self.head = new_node
+    if self.tail is None:  # jika list kosong
+        self.tail = new_node
+        </div>
+        <p>⏱️ Kompleksitas: <strong>O(1)</strong></p>
+        
+        <h3>Insert di Akhir (Add Last)</h3>
+        <div class="code-block">
+def add_last(self, data):
+    new_node = Node(data)
+    if self.head is None:
+        self.head = new_node
+        self.tail = new_node
+    else:
+        self.tail.next = new_node
+        self.tail = new_node
+        </div>
+        <p>⏱️ Kompleksitas dengan tail: <strong>O(1)</strong>, tanpa tail: <strong>O(n)</strong></p>
+        
+        <h3>Insert di Posisi Tertentu</h3>
+        <div class="code-block">
+def insert_at(self, data, position):
+    if position == 0:
+        self.add_first(data)
+        return
+    new_node = Node(data)
+    current = self.head
+    for i in range(position - 1):
+        if current is None:
+            raise IndexError("Posisi melebihi panjang list")
+        current = current.next
+    new_node.next = current.next
+    current.next = new_node
+    if new_node.next is None:
+        self.tail = new_node
+        </div>
+        
+        <h3>Delete Node</h3>
+        <div class="code-block">
+def delete(self, key):
+    current = self.head
+    if current and current.data == key:
+        self.head = current.next
+        if self.head is None:
+            self.tail = None
+        return
+    prev = None
+    while current and current.data != key:
+        prev = current
+        current = current.next
+    if current is None:
+        return
+    prev.next = current.next
+    if current.next is None:
+        self.tail = prev
+        </div>
+        
+        <h3>Search (Pencarian)</h3>
+        <div class="code-block">
+def search(self, key):
+    current = self.head
+    position = 0
+    while current:
+        if current.data == key:
+            return position
+        current = current.next
+        position += 1
+    return -1
+        </div>
+        
+        <h3>Traversal (Menampilkan)</h3>
+        <div class="code-block">
+def display(self):
+    elements = []
+    current = self.head
+    while current:
+        elements.append(str(current.data))
+        current = current.next
+    print(" → ".join(elements) + " → None")
+        </div>
+      </div>
+
+      <!-- 5. Implementasi Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 5. Implementasi Lengkap (Python)</h2>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+    
+    def add_first(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+        if self.tail is None:
+            self.tail = new_node
+    
+    def add_last(self, data):
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+    
+    def delete(self, key):
+        current = self.head
+        if current and current.data == key:
+            self.head = current.next
+            if self.head is None:
+                self.tail = None
+            return
+        prev = None
+        while current and current.data != key:
+            prev = current
+            current = current.next
+        if current is None:
+            return
+        prev.next = current.next
+        if current.next is None:
+            self.tail = prev
+    
+    def search(self, key):
+        current = self.head
+        pos = 0
+        while current:
+            if current.data == key:
+                return pos
+            current = current.next
+            pos += 1
+        return -1
+    
+    def display(self):
+        elements = []
+        current = self.head
+        while current:
+            elements.append(str(current.data))
+            current = current.next
+        print(" → ".join(elements) + " → None")
+    
+    def size(self):
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.next
+        return count
+
+# Contoh penggunaan
+ll = LinkedList()
+ll.add_last(10)
+ll.add_last(20)
+ll.add_first(5)
+ll.display()  # 5 → 10 → 20 → None
+print("Size:", ll.size())  # 3
+print("Posisi 20:", ll.search(20))  # 2
+ll.delete(10)
+ll.display()  # 5 → 20 → None
+        </div>
+      </div>
+
+      <!-- 6. Reverse Linked List -->
+      <div id="reverse" class="card-module">
+        <h2><i class="fas fa-arrow-rotate-left"></i> 6. Reverse Linked List</h2>
+        <p>Membalikkan urutan node dalam linked list (misal 10→20→30 menjadi 30→20→10).</p>
+        <div class="code-block">
+def reverse(self):
+    prev = None
+    current = self.head
+    self.tail = self.head  # tail menjadi head awal
+    
+    while current:
+        next_node = current.next
+        current.next = prev
+        prev = current
+        current = next_node
+    
+    self.head = prev
+        </div>
+        <div class="diagram">
+Proses Reverse:
+10 → 20 → 30 → None
+30 → 20 → 10 → None
+        </div>
+      </div>
+
+      <!-- 7. Perbandingan Array vs Linked List -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 7. Perbandingan Array vs Linked List</h2>
+        <table>
+          <tr><th>Aspek</th><th>Array</th><th>Linked List</th></tr>
+          <tr><td>Ukuran</td><td>Fixed (statis)</td><td>Dinamis</td></tr>
+          <tr><td>Akses berdasarkan index</td><td>O(1) - langsung</td><td>O(n) - perlu traversal</td></tr>
+          <tr><td>Insert/Delete di awal</td><td>O(n) - menggeser</td><td>O(1)</td></tr>
+          <tr><td>Insert/Delete di akhir</td><td>O(1) dengan dynamic array</td><td>O(1) dengan tail pointer</td></tr>
+          <tr><td>Memory</td><td>Kontigu (bersebelahan)</td><td>Non-kontigu (tersebar)</td></tr>
+          <tr><td>Cache Friendly</td><td>✅ Ya</td><td>❌ Tidak</td></tr>
+          <tr><td>Penggunaan Memori</td><td>Minimal (hanya data)</td><td>Tambahan untuk pointer</td></tr>
+        </table>
+      </div>
+
+      <!-- 8. Kompleksitas Waktu -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 8. Kompleksitas Waktu</h2>
+        <table>
+          <tr><th>Operasi</th><th>Singly Linked List</th><th>Doubly Linked List</th></tr>
+          <tr><td>Insert di awal</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Insert di akhir (dengan tail)</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Insert di tengah</td><td>O(n)</td><td>O(n)</td></tr>
+          <tr><td>Delete di awal</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Delete di akhir (dengan tail)</td><td>O(n) butuh prev</td><td>O(1) dengan prev</td></tr>
+          <tr><td>Search</td><td>O(n)</td><td>O(n)</td></tr>
+          <tr><td>Akses by index</td><td>O(n)</td><td>O(n)</td></tr>
+        </table>
+      </div>
+
+      <!-- 9. Studi Kasus Dunia Nyata -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 9. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>🎵 Playlist Musik:</strong> Doubly Linked List untuk navigasi lagu sebelumnya/berikutnya.</div>
+          <div class="info-card"><strong>🌐 Browser History:</strong> Doubly Linked List untuk tombol back dan forward.</div>
+          <div class="info-card"><strong>↩️ Undo/Redo:</strong> Circular Linked List untuk menyimpan riwayat aksi.</div>
+          <div class="info-card"><strong>⏳ Queue & Stack:</strong> Implementasi antrian dan tumpukan dengan linked list.</div>
+          <div class="info-card"><strong>💾 Memory Management:</strong> Sistem operasi menggunakan linked list untuk mengelola blok memori bebas.</div>
+        </div>
+      </div>
+
+      <!-- 10. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 10. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol>
+            <li>Buat linked list dengan data: 5 → 10 → 15 → 20 → None. Lakukan operasi: add_first(2), add_last(25), delete(15). Gambarkan hasilnya!</li>
+            <li>Reverse linked list: 1 → 2 → 3 → 4 → None. Tuliskan hasil setelah reverse!</li>
+            <li>Jelaskan kelebihan Doubly Linked List dibanding Singly Linked List!</li>
+            <li>Berapa kompleksitas untuk mencari elemen di tengah linked list dengan 1.000.000 node?</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 11. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 11. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Apa yang dimaksud dengan "Head" dalam Linked List?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Node terakhir</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Node pertama</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Pointer ke data</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>2️⃣ Kompleksitas insert di awal pada Singly Linked List adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. O(1)</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. O(log n)</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>3️⃣ Struktur data apa yang paling cocok untuk fitur "undo/redo"?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Singly Linked List</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Doubly Linked List</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Array</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>4️⃣ Apa yang menandakan akhir dari Singly Linked List?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Head = None</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Tail = None</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. next = None</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>5️⃣ Pada Doubly Linked List, setiap node memiliki pointer apa saja?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. next dan prev</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. next dan head</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. prev dan tail</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 12. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 12. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: Node pertama (Head)</strong></summary><p>Head adalah pointer yang menunjuk ke node pertama dalam linked list.</p></details>
+        <details><summary><strong>✅ No 2: O(1)</strong></summary><p>Insert di awal hanya perlu mengubah pointer head, tidak perlu traversal.</p></details>
+        <details><summary><strong>✅ No 3: Doubly Linked List</strong></summary><p>Karena perlu navigasi maju dan mundur untuk undo/redo.</p></details>
+        <details><summary><strong>✅ No 4: next = None</strong></summary><p>Node terakhir memiliki next = None yang menandakan akhir list.</p></details>
+        <details><summary><strong>✅ No 5: next dan prev</strong></summary><p>Doubly Linked List memiliki pointer ke node berikutnya dan sebelumnya.</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. Hasil: 2 → 5 → 10 → 20 → 25 → None<br>
+        2. Reverse: 4 → 3 → 2 → 1 → None<br>
+        3. Doubly bisa traversal mundur (prev), delete di akhir O(1), lebih fleksibel.<br>
+        4. O(n) = 1.000.000 langkah (traversal dari awal).</p>
+      </div>
+      <footer><i class="fas fa-link"></i> Linked List - Struktur Data Dinamis | Referensi W3School & GeeksforGeeks</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>

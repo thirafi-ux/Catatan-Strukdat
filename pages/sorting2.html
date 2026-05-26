@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sorting 2 - Insertion Sort & Quick Sort | Belajar Algoritma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* HEADER */
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* LAYOUT RESPONSIF */
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+      width: auto;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container {
+        padding: 16px;
+      }
+      .card-module {
+        padding: 20px;
+      }
+      .sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 10px;
+      }
+      .two-columns {
+        flex-direction: column;
+      }
+      .header {
+        padding: 24px 20px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 550px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-sort-numeric-up-alt"></i> Sorting 2: Insertion Sort & Quick Sort</h1>
+    <p>Menguasai algoritma Insertion Sort (penyisipan) dan Quick Sort (divide and conquer) secara mendalam. Dilengkapi kode, visualisasi, kompleksitas, dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> Insertion: O(n²)</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> Quick: O(n log n)</span>
+      <span class="tag"><i class="fas fa-divide"></i> Divide & Conquer</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi Materi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Sorting</a>
+        <a href="#ascdesc"><i class="fas fa-arrow-up-wide-short"></i> Ascending/Descending</a>
+        <a href="#insertion"><i class="fas fa-insert"></i> Insertion Sort</a>
+        <a href="#quick"><i class="fas fa-bolt"></i> Quick Sort</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-simple"></i> Kompleksitas Waktu</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Kode</a>
+        <a href="#contoh-objek"><i class="fas fa-users"></i> Sorting Objek</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan Manual</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis Interaktif</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban & Pembahasan</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-shapes"></i> 1. Apa Itu Sorting?</h2>
+        <p><strong>Sorting</strong> adalah proses mengatur kumpulan data ke dalam urutan tertentu (ascending/descending). Algoritma sorting yang akan dipelajari:</p>
+        <ul style="margin-left: 24px;">
+          <li><strong>Insertion Sort</strong> → menyisipkan elemen ke posisi yang tepat.</li>
+          <li><strong>Quick Sort</strong> → membagi data dengan pivot (divide and conquer).</li>
+        </ul>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Sumber W3School:</strong> Insertion sort cocok untuk dataset kecil, Quick sort merupakan salah satu algoritma tercepat untuk data besar.</div>
+        </div>
+      </div>
+
+      <!-- 2. Ascending Descending -->
+      <div id="ascdesc" class="card-module">
+        <h2><i class="fas fa-arrow-trend-up"></i> 2. Ascending & Descending</h2>
+        <p><span class="badge-blue">Ascending ↑</span> : dari nilai terkecil ke terbesar (1,3,5,7). <span class="badge-blue">Descending ↓</span> : dari terbesar ke terkecil (7,5,3,1).</p>
+        <div class="code-block">
+Ascending : [10, 20, 30, 40]<br>
+Descending: [40, 30, 20, 10]
+        </div>
+      </div>
+
+      <!-- 3. Insertion Sort LENGKAP -->
+      <div id="insertion" class="card-module">
+        <h2><i class="fas fa-insert"></i> 3. Insertion Sort (Penyisipan)</h2>
+        <p>Insertion Sort bekerja seperti mengurutkan kartu di tangan: ambil satu kartu, lalu sisipkan ke posisi yang benar di bagian yang sudah terurut.</p>
+        <div class="step-list">
+          <strong>🔄 Simulasi: [7, 4, 2, 8] Ascending</strong><br>
+          • Iterasi1: ambil 4 → bandingkan 7 > 4 → geser → [4,7,2,8]<br>
+          • Iterasi2: ambil 2 → bandingkan 7 > 2 geser, 4 > 2 geser → [2,4,7,8]<br>
+          • Iterasi3: ambil 8 → sudah lebih besar dari 7 → [2,4,7,8] ✅
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> stabil, in-place, sangat efisien untuk data hampir terurut (O(n)).</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> O(n²) untuk data acak, lambat di data besar.</div>
+        </div>
+        <div class="code-block">
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and key < arr[j]:
+            arr[j+1] = arr[j]
+            j -= 1
+        arr[j+1] = key
+    return arr
+        </div>
+      </div>
+
+      <!-- 4. Quick Sort LENGKAP -->
+      <div id="quick" class="card-module">
+        <h2><i class="fas fa-bolt"></i> 4. Quick Sort (Divide & Conquer)</h2>
+        <p>Quick Sort memilih elemen pivot, mempartisi array sehingga elemen &lt; pivot berada di kiri, &gt; pivot di kanan, lalu rekursif mengurutkan bagian kiri dan kanan.</p>
+        <div class="step-list">
+          <strong>⚡ Simulasi: [7, 4, 2, 8] pivot = 4</strong><br>
+          • Kiri = [2] , Tengah = [4] , Kanan = [7,8]<br>
+          • Rekursif kiri [2] → sudah terurut, rekursif kanan [7,8] pivot=7 → [7] [8]<br>
+          • Hasil: [2] + [4] + [7,8] = [2,4,7,8]
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> rata-rata O(n log n), sangat cepat untuk data besar, in-place bisa diimplementasi.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> worst-case O(n²) jika pivot buruk (misal data sudah terurut), unstable pada implementasi sederhana.</div>
+        </div>
+        <div class="code-block">
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr)//2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quick_sort(left) + middle + quick_sort(right)
+        </div>
+      </div>
+
+      <!-- 5. Tabel Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-table-list"></i> 5. Perbandingan Insertion vs Quick Sort</h2>
+        <table>
+          <tr><th>Aspek</th><th>Insertion Sort</th><th>Quick Sort</th></tr>
+          <tr><td>Kompleksitas Rata-rata</td><td>O(n²)</td><td>O(n log n)</td></tr>
+          <tr><td>Kompleksitas Terbaik</td><td>O(n) (sudah terurut)</td><td>O(n log n)</td></tr>
+          <tr><td>Kompleksitas Terburuk</td><td>O(n²)</td><td>O(n²) (pivot buruk)</td></tr>
+          <tr><td>Stability</td><td>Stable ✅</td><td>Unstable (umumnya)</td></tr>
+          <tr><td>Metode</td><td>Penyisipan</td><td>Divide & Conquer</td></tr>
+          <tr><td>Cocok untuk</td><td>Data kecil & hampir terurut</td><td>Data besar & acak</td></tr>
+        </table>
+      </div>
+
+      <!-- 6. Kompleksitas Waktu -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 6. Kompleksitas Waktu (Big O)</h2>
+        <p>Memahami Big O sangat penting untuk memilih algoritma sorting yang tepat.</p>
+        <ul>
+          <li><strong>Insertion Sort</strong> → O(n²) karena nested loop perbandingan.</li>
+          <li><strong>Quick Sort</strong> → rata-rata O(n log n) karena pembagian data menjadi dua bagian secara logaritmik.</li>
+        </ul>
+        <div class="highlight" style="background:#e6f7ec; padding:16px; border-radius:20px;">
+          💡 <strong>Catatan dari W3School:</strong> Quick Sort merupakan salah satu algoritma tercepat untuk dataset besar, namun Insertion Sort lebih unggul jika data hampir terurut.
+        </div>
+      </div>
+
+      <!-- 7. Implementasi Kode Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 7. Implementasi Kode (Python & JavaScript)</h2>
+        <h3>🐍 Python - Insertion Sort (Ascending & Descending)</h3>
+        <div class="code-block">
+def insertion_asc(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]; j = i-1
+        while j >= 0 and key < arr[j]:
+            arr[j+1] = arr[j]; j -= 1
+        arr[j+1] = key
+    return arr
+
+def insertion_desc(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]; j = i-1
+        while j >= 0 and key > arr[j]:
+            arr[j+1] = arr[j]; j -= 1
+        arr[j+1] = key
+    return arr
+        </div>
+        <h3>🐍 Python - Quick Sort (Rekursif)</h3>
+        <div class="code-block">
+def quick_sort(arr):
+    if len(arr) <= 1: return arr
+    pivot = arr[len(arr)//2]
+    left = [x for x in arr if x < pivot]
+    mid = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quick_sort(left) + mid + quick_sort(right)
+        </div>
+        <h3>🟨 JavaScript Version</h3>
+        <div class="code-block">
+// Insertion Sort JS
+function insertionSort(arr) {
+  for(let i=1; i<arr.length; i++) {
+    let key = arr[i], j = i-1;
+    while(j>=0 && key < arr[j]) { arr[j+1] = arr[j]; j--; }
+    arr[j+1] = key;
+  }
+  return arr;
+}
+// Quick Sort JS
+function quickSort(arr) {
+  if(arr.length <= 1) return arr;
+  let pivot = arr[Math.floor(arr.length/2)];
+  let left = arr.filter(x => x < pivot);
+  let mid = arr.filter(x => x === pivot);
+  let right = arr.filter(x => x > pivot);
+  return [...quickSort(left), ...mid, ...quickSort(right)];
+}
+        </div>
+      </div>
+
+      <!-- 8. Sorting Objek (Mahasiswa) -->
+      <div id="contoh-objek" class="card-module">
+        <h2><i class="fas fa-users"></i> 8. Sorting Data Objek (Mahasiswa)</h2>
+        <p>Seringkali kita perlu mengurutkan data berdasarkan atribut tertentu, misalnya nilai mahasiswa.</p>
+        <div class="code-block">
+mahasiswa = [
+    {"nama": "Andi", "nilai": 80},
+    {"nama": "Budi", "nilai": 70},
+    {"nama": "Citra", "nilai": 90}
+]
+# Insertion Sort berdasarkan nilai ascending
+for i in range(1, len(mahasiswa)):
+    key = mahasiswa[i]
+    j = i-1
+    while j >= 0 and key["nilai"] < mahasiswa[j]["nilai"]:
+        mahasiswa[j+1] = mahasiswa[j]
+        j -= 1
+    mahasiswa[j+1] = key
+print(mahasiswa)
+        </div>
+      </div>
+
+      <!-- 9. Latihan Manual -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 9. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol style="margin-left: 20px;">
+            <li>Urutkan data [9, 3, 6, 1, 4] menggunakan Insertion Sort secara ASCENDING, tuliskan langkah-langkahnya.</li>
+            <li>Urutkan data [15, 3, 22, 1, 7, 10] dengan Quick Sort (pilih pivot tengah), tuliskan partisi dan hasil akhir.</li>
+            <li>Kapan sebaiknya menggunakan Insertion Sort dibanding Quick Sort?</li>
+          </ol>
+        </div>
+        <p>Jawaban ada di bagian bawah (klik Jawaban & Pembahasan).</p>
+      </div>
+
+      <!-- 10. KUIS INTERAKTIF -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 10. Kuis Interaktif (Skor Langsung)</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Apa kompleksitas rata-rata dari Quick Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. O(n²)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. O(n log n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. O(n)</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>2️⃣ Algoritma manakah yang bersifat STABLE?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Insertion Sort</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Quick Sort (umumnya)</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>3️⃣ Pada kondisi apa Insertion Sort memiliki best case O(n)?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Data acak</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Data descending</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Data sudah terurut ascending</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>4️⃣ Metode yang digunakan Quick Sort adalah ...</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Brute force</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Divide & Conquer</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Greedy</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>5️⃣ Manakah yang PALING EFEKTIF untuk data 100.000 elemen acak?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Insertion Sort</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Quick Sort</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 11. Jawaban + Pembahasan -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-circle"></i> 11. Jawaban & Pembahasan Lengkap</h2>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 1: O(n log n)</strong></summary>
+          <p>Quick Sort rata-rata membagi data menjadi 2 bagian setiap rekursi → O(n log n).</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 2: Insertion Sort</strong></summary>
+          <p>Insertion Sort stabil karena tidak menukar elemen yang sama secara tidak perlu.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 3: Data sudah terurut ascending</strong></summary>
+          <p>Pada kondisi terurut, Insertion Sort hanya melakukan O(n) perbandingan tanpa pergeseran.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 4: Divide & Conquer</strong></summary>
+          <p>Quick Sort membagi masalah menjadi sub-masalah kecil (pivot kiri/kanan).</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 5: Quick Sort</strong></summary>
+          <p>Untuk data besar, Quick Sort jauh lebih cepat karena O(n log n) vs O(n²).</p>
+        </details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan Manual:</strong></p>
+        <ol>
+          <li>Insertion [9,3,6,1,4] → [3,9,6,1,4] → [3,6,9,1,4] → [1,3,6,9,4] → [1,3,4,6,9]</li>
+          <li>Quick [15,3,22,1,7,10] pivot=1 → left=[], mid=[1], right=[15,3,22,7,10] → hasil akhir [1,3,7,10,15,22]</li>
+          <li>Gunakan Insertion Sort untuk data kecil (<50) atau hampir terurut, Quick Sort untuk data besar acak.</li>
+        </ol>
+        <div class="highlight" style="background:#dbeafe; margin-top:20px;">
+          🚀 Referensi: W3School — Quick Sort dan Insertion Sort adalah fondasi penting dalam algoritma.
+        </div>
+      </div>
+
+      <footer>
+        <i class="fas fa-laptop-code"></i> Sorting 2: Insertion Sort & Quick Sort | Desain responsif terintegrasi | Siap untuk belajar mandiri.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉<br>Andah menguasai Insertion & Quick Sort!</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%) 👍<br>Pelajari lagi tabel perbandingan dan kompleksitas.</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%)<br>Yuk review ulang materi Insertion Sort & Quick Sort.</span>`;
+    document.getElementById('jawaban').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

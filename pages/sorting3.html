@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sorting 3 - Merge Sort & Shell Sort | Belajar Algoritma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* HEADER */
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* LAYOUT RESPONSIF */
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+      width: auto;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container {
+        padding: 16px;
+      }
+      .card-module {
+        padding: 20px;
+      }
+      .sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 10px;
+      }
+      .two-columns {
+        flex-direction: column;
+      }
+      .header {
+        padding: 24px 20px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 550px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-code-branch"></i> Sorting 3: Merge Sort & Shell Sort</h1>
+    <p>Menguasai algoritma Merge Sort (divide and conquer) dan Shell Sort (gap-based sorting) secara mendalam. Dilengkapi kode, visualisasi, kompleksitas, dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> Merge: O(n log n)</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> Shell: O(n^(3/2))</span>
+      <span class="tag"><i class="fas fa-divide"></i> Divide & Conquer</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi Materi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Sorting</a>
+        <a href="#divide-conquer"><i class="fas fa-divide"></i> Divide & Conquer</a>
+        <a href="#merge"><i class="fas fa-merge"></i> Merge Sort</a>
+        <a href="#merge-detail"><i class="fas fa-chart-simple"></i> Visualisasi Merge</a>
+        <a href="#shell"><i class="fas fa-chart-line"></i> Shell Sort</a>
+        <a href="#shell-detail"><i class="fas fa-table"></i> Visualisasi Shell</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-simple"></i> Kompleksitas</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Kode</a>
+        <a href="#contoh-objek"><i class="fas fa-users"></i> Sorting Objek</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan Manual</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis Interaktif</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban & Pembahasan</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-shapes"></i> 1. Apa Itu Sorting?</h2>
+        <p><strong>Sorting</strong> adalah proses mengatur sekumpulan data ke dalam urutan tertentu (ascending/descending). Pada materi ini kita akan mempelajari dua algoritma sorting lanjutan:</p>
+        <ul style="margin-left: 24px;">
+          <li><strong>Merge Sort</strong> → algoritma divide and conquer yang membagi data hingga elemen tunggal, lalu menggabungkan kembali secara terurut.</li>
+          <li><strong>Shell Sort</strong> → generalisasi dari Insertion Sort yang membandingkan elemen dengan jarak tertentu (gap).</li>
+        </ul>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Referensi W3School:</strong> Merge Sort adalah salah satu algoritma sorting terbaik dengan kompleksitas O(n log n) dan stabil.</div>
+          <div class="info-card"><strong>📌 Referensi GeeksforGeeks:</strong> Shell Sort lebih cepat daripada Insertion Sort untuk dataset sedang.</div>
+        </div>
+      </div>
+
+      <!-- 2. Divide and Conquer -->
+      <div id="divide-conquer" class="card-module">
+        <h2><i class="fas fa-divide"></i> 2. Divide and Conquer</h2>
+        <p><strong>Divide and Conquer</strong> adalah paradigma algoritma yang membagi masalah besar menjadi sub-masalah kecil, menyelesaikan sub-masalah secara rekursif, lalu menggabungkan hasilnya. Merge Sort adalah contoh sempurna dari teknik ini.</p>
+        <div class="step-list">
+          <strong>🔄 Tahapan Divide and Conquer pada Merge Sort:</strong><br>
+          1. Divide: Bagi array menjadi dua bagian (kiri dan kanan)<br>
+          2. Conquer: Urutkan masing-masing bagian secara rekursif<br>
+          3. Combine: Gabungkan kedua bagian yang sudah terurut
+        </div>
+      </div>
+
+      <!-- 3. Merge Sort LENGKAP -->
+      <div id="merge" class="card-module">
+        <h2><i class="fas fa-merge"></i> 3. Merge Sort (Divide and Conquer)</h2>
+        <p>Merge Sort bekerja dengan membagi array menjadi dua bagian, mengurutkan masing-masing bagian secara rekursif, lalu menggabungkannya kembali dalam keadaan terurut.</p>
+        <div class="step-list">
+          <strong>🔄 Simulasi: [8, 3, 5, 1, 4, 2]</strong><br>
+          • Bagi: [8,3,5] dan [1,4,2]<br>
+          • Bagi lagi: [8,3] [5] dan [1,4] [2]<br>
+          • Bagi lagi: [8][3] [5] dan [1][4] [2]<br>
+          • Gabung: [3,8] [5] → [3,5,8] dan [1,4] [2] → [1,2,4]<br>
+          • Gabung akhir: [1,2,3,4,5,8] ✅
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> stabil, kompleksitas O(n log n) konsisten, cocok untuk linked list.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> membutuhkan memori tambahan O(n), rekursif dapat menyebabkan stack overflow.</div>
+        </div>
+      </div>
+
+      <!-- 4. Visualisasi Merge Sort Detail -->
+      <div id="merge-detail" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 4. Visualisasi Detail Merge Sort</h2>
+        <div class="code-block">
+Merge Sort Langkah demi langkah (array: [38, 27, 43, 3, 9, 82, 10]):
+
+1. [38,27,43,3,9,82,10] → bagi menjadi [38,27,43,3] dan [9,82,10]
+2. [38,27,43,3] → bagi menjadi [38,27] dan [43,3]
+3. [38,27] → bagi menjadi [38] dan [27] → gabung [27,38]
+4. [43,3] → bagi menjadi [43] dan [3] → gabung [3,43]
+5. Gabung [27,38] dan [3,43] → [3,27,38,43]
+6. [9,82,10] → bagi menjadi [9] dan [82,10] → [82,10] jadi [10,82] → gabung [9,10,82]
+7. Gabung [3,27,38,43] dan [9,10,82] → [3,9,10,27,38,43,82] ✅
+        </div>
+      </div>
+
+      <!-- 5. Shell Sort LENGKAP -->
+      <div id="shell" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 5. Shell Sort (Gap-Based Sorting)</h2>
+        <p>Shell Sort adalah optimasi dari Insertion Sort yang membandingkan elemen dengan jarak tertentu (gap). Gap diperkecil secara bertahap hingga 1, di mana algoritma berperilaku seperti Insertion Sort biasa.</p>
+        <div class="step-list">
+          <strong>🔄 Simulasi: [9, 8, 3, 7, 5, 6, 4, 1] dengan gap awal = 4</strong><br>
+          • Gap=4: bandingkan (9,5) swap → (5,9), (8,6) swap, (3,4) tetap, (7,1) swap → [5,6,3,1,9,8,4,7]<br>
+          • Gap=2: bandingkan jarak 2 → [3,1,4,6,5,7,9,8]<br>
+          • Gap=1: Insertion Sort biasa → [1,3,4,5,6,7,8,9] ✅
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> lebih cepat dari Insertion Sort, in-place, mudah diimplementasikan.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> tidak stabil, kompleksitas tergantung urutan gap.</div>
+        </div>
+      </div>
+
+      <!-- 6. Visualisasi Shell Sort -->
+      <div id="shell-detail" class="card-module">
+        <h2><i class="fas fa-table"></i> 6. Visualisasi Detail Shell Sort</h2>
+        <div class="code-block">
+Shell Sort dengan sequence gap: n/2, n/4, ..., 1
+
+Array awal: [12, 34, 54, 2, 3]
+
+Gap = 2 (len/2 floor):
+- Bandingkan index 0&2: 12 & 54 → tetap
+- Bandingkan index 1&3: 34 & 2 → swap → [12,2,54,34,3]
+- Bandingkan index 2&4: 54 & 3 → swap → [12,2,3,34,54]
+
+Gap = 1 (Insertion Sort):
+- Hasil akhir: [2,3,12,34,54] ✅
+        </div>
+      </div>
+
+      <!-- 7. Tabel Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-table-list"></i> 7. Perbandingan Merge Sort vs Shell Sort</h2>
+        </table>
+          <tr><th>Aspek</th><th>Merge Sort</th><th>Shell Sort</th></tr>
+          <tr><td>Metode</td><td>Divide and Conquer</td><td>Gap-based (Incremental)</td></tr>
+          <tr><td>Kompleksitas Rata-rata</td><td>O(n log n)</td><td>O(n^(3/2)) ~ O(n²)</td></tr>
+          <tr><td>Kompleksitas Terbaik</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+          <tr><td>Kompleksitas Terburuk</td><td>O(n log n)</td><td>O(n²)</td></tr>
+          <tr><td>Stability</td><td>Stabil ✅</td><td>Tidak stabil ❌</td></tr>
+          <tr><td>Memory Usage</td><td>O(n) tambahan</td><td>O(1) in-place</td></tr>
+          <tr><td>Cocok untuk</td><td>Data besar, linked list</td><td>Data sedang, memori terbatas</td></tr>
+        </table>
+      </div>
+
+      <!-- 8. Kompleksitas Waktu -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 8. Kompleksitas Waktu (Big O)</h2>
+        <ul>
+          <li><strong>Merge Sort:</strong> O(n log n) untuk semua kasus (best, average, worst) → konsisten dan dapat diandalkan.</li>
+          <li><strong>Shell Sort:</strong> bergantung pada urutan gap. Dengan gap sequence Shell asli (n/2^k), kompleksitas O(n²). Dengan gap sequence Hibbard (2^k - 1), kompleksitas O(n^(3/2)).</li>
+        </ul>
+        <div class="highlight" style="background:#e6f7ec; padding:16px; border-radius:20px;">
+          💡 <strong>Catatan dari GeeksforGeeks:</strong> Merge Sort lebih lambat dalam praktik untuk data kecil karena overhead rekursif, tetapi unggul untuk data besar karena kompleksitas O(n log n) yang konsisten.
+        </div>
+      </div>
+
+      <!-- 9. Implementasi Kode Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 9. Implementasi Kode (Python & JavaScript)</h2>
+        <h3>🐍 Python - Merge Sort</h3>
+        <div class="code-block">
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+# In-place version
+def merge_sort_inplace(arr, left=0, right=None):
+    if right is None:
+        right = len(arr) - 1
+    if left < right:
+        mid = (left + right) // 2
+        merge_sort_inplace(arr, left, mid)
+        merge_sort_inplace(arr, mid+1, right)
+        merge_inplace(arr, left, mid, right)
+
+def merge_inplace(arr, left, mid, right):
+    temp = []
+    i, j = left, mid+1
+    while i <= mid and j <= right:
+        if arr[i] <= arr[j]:
+            temp.append(arr[i]); i += 1
+        else:
+            temp.append(arr[j]); j += 1
+    temp.extend(arr[i:mid+1])
+    temp.extend(arr[j:right+1])
+    arr[left:right+1] = temp
+        </div>
+
+        <h3>🐍 Python - Shell Sort</h3>
+        <div class="code-block">
+def shell_sort(arr):
+    n = len(arr)
+    gap = n // 2
+    
+    while gap > 0:
+        for i in range(gap, n):
+            temp = arr[i]
+            j = i
+            while j >= gap and arr[j - gap] > temp:
+                arr[j] = arr[j - gap]
+                j -= gap
+            arr[j] = temp
+        gap //= 2
+    return arr
+
+# Dengan gap sequence Hibbard (2^k - 1)
+def shell_sort_hibbard(arr):
+    n = len(arr)
+    # generate gap sequence: 1, 3, 7, 15, ...
+    gaps = []
+    k = 1
+    while (2**k - 1) < n:
+        gaps.append(2**k - 1)
+        k += 1
+    gaps.reverse()
+    
+    for gap in gaps:
+        for i in range(gap, n):
+            temp = arr[i]
+            j = i
+            while j >= gap and arr[j - gap] > temp:
+                arr[j] = arr[j - gap]
+                j -= gap
+            arr[j] = temp
+    return arr
+        </div>
+
+        <h3>🟨 JavaScript Version</h3>
+        <div class="code-block">
+// Merge Sort JS
+function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const left = mergeSort(arr.slice(0, mid));
+  const right = mergeSort(arr.slice(mid));
+  return merge(left, right);
+}
+
+function merge(left, right) {
+  let result = [], i = 0, j = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] <= right[j]) result.push(left[i++]);
+    else result.push(right[j++]);
+  }
+  return [...result, ...left.slice(i), ...right.slice(j)];
+}
+
+// Shell Sort JS
+function shellSort(arr) {
+  let n = arr.length;
+  for (let gap = Math.floor(n/2); gap > 0; gap = Math.floor(gap/2)) {
+    for (let i = gap; i < n; i++) {
+      let temp = arr[i];
+      let j = i;
+      while (j >= gap && arr[j-gap] > temp) {
+        arr[j] = arr[j-gap];
+        j -= gap;
+      }
+      arr[j] = temp;
+    }
+  }
+  return arr;
+}
+        </div>
+      </div>
+
+      <!-- 10. Sorting Objek -->
+      <div id="contoh-objek" class="card-module">
+        <h2><i class="fas fa-users"></i> 10. Sorting Data Objek (Mahasiswa)</h2>
+        <p>Merge Sort dapat diadaptasi untuk mengurutkan objek berdasarkan atribut tertentu.</p>
+        <div class="code-block">
+mahasiswa = [
+    {"nama": "Andi", "nilai": 80},
+    {"nama": "Budi", "nilai": 70},
+    {"nama": "Citra", "nilai": 90},
+    {"nama": "Dina", "nilai": 75}
+]
+
+def merge_sort_mahasiswa(arr, key="nilai"):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort_mahasiswa(arr[:mid], key)
+    right = merge_sort_mahasiswa(arr[mid:], key)
+    return merge_mahasiswa(left, right, key)
+
+def merge_mahasiswa(left, right, key):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i][key] <= right[j][key]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+sorted_mahasiswa = merge_sort_mahasiswa(mahasiswa, "nilai")
+print(sorted_mahasiswa)
+        </div>
+      </div>
+
+      <!-- 11. Studi Kasus -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 11. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>📊 Ranking Nilai Siswa:</strong> Merge Sort digunakan karena stabil, mempertahankan urutan siswa dengan nilai yang sama.</div>
+          <div class="info-card"><strong>💾 Database External Sorting:</strong> Merge Sort sering digunakan untuk menyortir data yang terlalu besar untuk dimuat ke memori (external sorting).</div>
+          <div class="info-card"><strong>🎮 Game Leaderboard:</strong> Shell Sort dapat digunakan untuk leaderboard dengan jumlah pemain sedang karena in-place dan hemat memori.</div>
+        </div>
+      </div>
+
+      <!-- 12. Latihan Manual -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 12. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol style="margin-left: 20px;">
+            <li>Urutkan data [38, 27, 43, 3, 9, 82, 10] menggunakan Merge Sort, tuliskan langkah pembagian dan penggabungannya.</li>
+            <li>Urutkan data [12, 34, 54, 2, 3, 21, 7] dengan Shell Sort (gap = n/2, n/4, ...), tuliskan hasil setiap iterasi gap.</li>
+            <li>Kapan sebaiknya menggunakan Merge Sort dibanding Shell Sort? Jelaskan!</li>
+          </ol>
+        </div>
+        <p>Jawaban ada di bagian bawah (klik Jawaban & Pembahasan).</p>
+      </div>
+
+      <!-- 13. KUIS INTERAKTIF -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 13. Kuis Interaktif (Skor Langsung)</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Apa kompleksitas rata-rata dari Merge Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. O(n²)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. O(n log n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="D"> D. O(log n)</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>2️⃣ Metode apakah yang digunakan Merge Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Greedy</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Dynamic Programming</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Divide and Conquer</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="D"> D. Backtracking</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>3️⃣ Shell Sort adalah optimasi dari algoritma apa?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Bubble Sort</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Insertion Sort</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Selection Sort</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="D"> D. Quick Sort</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>4️⃣ Manakah pernyataan yang BENAR tentang Merge Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Stabil dan O(n log n) untuk semua kasus</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Tidak stabil dan O(n²)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. In-place sorting</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="D"> D. Hanya bisa untuk angka</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>5️⃣ Shell Sort dengan gap sequence yang buruk memiliki kompleksitas?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. O(n log n)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. O(n²)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="D"> D. O(1)</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 14. Jawaban + Pembahasan -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-circle"></i> 14. Jawaban & Pembahasan Lengkap</h2>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 1: O(n log n)</strong></summary>
+          <p>Merge Sort selalu membagi array menjadi dua bagian, sehingga kedalaman rekursi log n dan setiap level memproses n elemen → O(n log n).</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 2: Divide and Conquer</strong></summary>
+          <p>Merge Sort membagi masalah menjadi sub-masalah (divide), menyelesaikan rekursif (conquer), lalu menggabungkan (combine).</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 3: Insertion Sort</strong></summary>
+          <p>Shell Sort adalah generalisasi dari Insertion Sort dengan membandingkan elemen berjarak gap.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 4: Stabil dan O(n log n)</strong></summary>
+          <p>Merge Sort adalah stable sort dan memiliki kompleksitas O(n log n) konsisten.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 5: O(n²)</strong></summary>
+          <p>Dengan gap sequence yang kurang optimal (seperti Shell asli n/2^k), worst-case Shell Sort adalah O(n²).</p>
+        </details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan Manual:</strong></p>
+        <ol>
+          <li>Merge Sort [38,27,43,3,9,82,10] → bagi hingga [38],[27],[43],[3],[9],[82],[10] → gabung [27,38], [3,43], [9,82], [10] → [3,27,38,43], [9,10,82] → [3,9,10,27,38,43,82]</li>
+          <li>Shell Sort [12,34,54,2,3,21,7] gap=3 → bandingkan jarak 3 → iterasi lanjut hingga gap=1 → hasil [2,3,7,12,21,34,54]</li>
+          <li>Gunakan Merge Sort jika membutuhkan stabilitas dan konsistensi performa O(n log n), gunakan Shell Sort jika memori terbatas dan data tidak terlalu besar.</li>
+        </ol>
+        <div class="highlight" style="background:#dbeafe; margin-top:20px;">
+          🚀 <strong>Referensi W3School & GeeksforGeeks:</strong> Merge Sort dan Shell Sort adalah algoritma penting yang sering muncul dalam wawancara coding dan implementasi sistem nyata.
+        </div>
+      </div>
+
+      <footer>
+        <i class="fas fa-laptop-code"></i> Sorting 3: Merge Sort & Shell Sort | Desain responsif terintegrasi | Siap untuk belajar mandiri.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉<br>Anda menguasai Merge Sort & Shell Sort!</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%) 👍<br>Pelajari lagi tabel perbandingan dan kompleksitas.</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%)<br>Yuk review ulang materi Merge Sort & Shell Sort.</span>`;
+    document.getElementById('jawaban').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sorting Mastery - Bubble Sort & Selection Sort | Belajar Algoritma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* HEADER */
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* LAYOUT RESPONSIF */
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+      width: auto;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    /* responsif mobile */
+    @media (max-width: 780px) {
+      .container {
+        padding: 16px;
+      }
+      .card-module {
+        padding: 20px;
+      }
+      .sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 10px;
+      }
+      .two-columns {
+        flex-direction: column;
+      }
+      .header {
+        padding: 24px 20px;
+      }
+      .sidebar nav a {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+      }
+      th, td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    /* tabel scroll kecil */
+    @media (max-width: 550px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-sort-amount-down-alt"></i> Sorting 1: Bubble & Selection</h1>
+    <p>Belajar algoritma pengurutan fundamental dengan penjelasan super lengkap + studi kasus + kode + kuis interaktif. Optimasi untuk pemula hingga mahir.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> O(n²)</span>
+      <span class="tag"><i class="fas fa-exchange-alt"></i> In-Place</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#definisi"><i class="fas fa-book-open"></i> Definisi Sorting</a>
+        <a href="#ascdesc"><i class="fas fa-arrow-up-wide-short"></i> Ascending/Descending</a>
+        <a href="#penting"><i class="fas fa-database"></i> Mengapa Penting?</a>
+        <a href="#bigo"><i class="fas fa-chart-simple"></i> Kompleksitas Big O</a>
+        <a href="#stability"><i class="fas fa-balance-scale"></i> Stable vs Unstable</a>
+        <a href="#bubble"><i class="fas fa-fish"></i> Bubble Sort Detail</a>
+        <a href="#selection"><i class="fas fa-hand-pointer"></i> Selection Sort Detail</a>
+        <a href="#comparison"><i class="fas fa-chart-gantt"></i> Perbandingan Matriks</a>
+        <a href="#implementation"><i class="fas fa-laptop-code"></i> Implementasi Kode</a>
+        <a href="#optimasi"><i class="fas fa-rocket"></i> Optimasi Sorting</a>
+        <a href="#common-mistakes"><i class="fas fa-exclamation-triangle"></i> Kesalahan Umum</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis Interaktif</a>
+        <a href="#answer-key"><i class="fas fa-check-double"></i> Jawaban + Pembahasan</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1 -->
+      <div id="definisi" class="card-module">
+        <h2><i class="fas fa-shapes"></i> 1. Apa Itu Sorting?</h2>
+        <p>Sorting adalah proses mengatur ulang sekumpulan data berdasarkan aturan tertentu (numerik/alfabet). <strong>Tujuan utama</strong>: memudahkan pencarian, analisis, dan meningkatkan performa algoritma lain.</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>📱 Contoh real:</strong> Kontak HP (A-Z), harga termurah, ranking olahraga.</div>
+          <div class="info-card"><strong>🎯 Manfaat:</strong> Binary search O(log n) butuh data terurut, tampilan data rapi.</div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div id="ascdesc" class="card-module">
+        <h2><i class="fas fa-arrow-trend-up"></i> 2. Ascending & Descending</h2>
+        <p><span class="badge-blue">Ascending ↑</span> kecil ke besar (1,5,10,20). <span class="badge-blue">Descending ↓</span> besar ke kecil (20,10,5,1). Sorting juga bisa berdasarkan abjad atau properti objek.</p>
+        <div class="code-block">
+Ascending : [3, 9, 10, 45]<br>
+Descending: [45, 10, 9, 3]
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div id="penting" class="card-module">
+        <h2><i class="fas fa-fire"></i> 3. Kenapa Sorting Sangat Penting?</h2>
+        <ul style="margin-left: 24px; color:#334155;">
+          <li>✅ Pencarian lebih cepat (Binary Search).</li>
+          <li>✅ Database indexing (B-tree, hash).</li>
+          <li>✅ Algoritma seperti Merge Sort dan Quick Sort membagi data terurut lebih efisien.</li>
+          <li>✅ Wajib untuk data science / statistik (kuartil, median).</li>
+        </ul>
+      </div>
+
+      <!-- 4 Big O -->
+      <div id="bigo" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 4. Kompleksitas Big O (Waktu)</h2>
+        <p>Bubble & Selection termasuk <strong>O(n²) kuadratik</strong> → jika data 1000, operasi sekitar 1 juta.</p>
+        <table>
+          <tr><th>Algoritma</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th></tr>
+          <tr><td>Bubble Sort</td><td>O(n) (optimasi flag)</td><td>O(n²)</td><td>O(n²)</td></tr>
+          <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td></tr>
+        </table>
+      </div>
+
+      <!-- stable -->
+      <div id="stability" class="card-module">
+        <h2><i class="fas fa-balance-scale"></i> 5. Stable, Unstable, In-Place</h2>
+        <p><strong>Stable</strong> = urutan elemen yang sama tetap (bubble). <strong>Unstable</strong> = bisa berubah (selection pada umumnya). <strong>In-Place</strong> = tidak pakai memori besar. Kedua algoritma ini bersifat in-place.</p>
+      </div>
+
+      <!-- Bubble Sort lengkap -->
+      <div id="bubble" class="card-module">
+        <h2><i class="fas fa-fish"></i> 6. Bubble Sort (Deep Dive)</h2>
+        <p>Bubble Sort membandingkan dua elemen bersebelahan, menukar jika salah urut. Setiap iterasi, elemen terbesar "mengapung" ke ujung kanan.</p>
+        <div class="step-list">
+          <strong>📌 Contoh: [4, 2, 7, 1] Ascending</strong><br>
+          Pass 1: (4,2) tukar → [2,4,7,1] → (4,7) ok → (7,1) tukar → [2,4,1,7]<br>
+          Pass 2: (2,4) ok → (4,1) tukar → [2,1,4,7] → (4,7) ok<br>
+          Pass 3: (2,1) tukar → [1,2,4,7] → selesai.
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> mudah, stabil, deteksi sudah terurut (optimasi).</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> lambat di data besar, swap terlalu banyak.</div>
+        </div>
+      </div>
+
+      <!-- Selection Sort lengkap -->
+      <div id="selection" class="card-module">
+        <h2><i class="fas fa-hand-pointer"></i> 7. Selection Sort (Deep Dive)</h2>
+        <p>Cari nilai minimum dari sisa array, lalu pindahkan ke posisi paling depan. Setiap iterasi hanya satu swap.</p>
+        <div class="step-list">
+          <strong>Array: [7, 2, 5, 1]</strong><br>
+          Iterasi1: cari min (1) → swap index0 → [1, 2, 5, 7]<br>
+          Iterasi2: cari min dari index1 (2) → tetap [1,2,5,7]<br>
+          Iterasi3: cari min (5) → [1,2,5,7] selesai.
+        </div>
+        <p><strong>Kelebihan:</strong> swap minimal (n-1), cocok untuk memori terbatas. <strong>Kekurangan:</strong> O(n²) tetap, unstable.</p>
+      </div>
+
+      <!-- Perbandingan -->
+      <div id="comparison" class="card-module">
+        <h2><i class="fas fa-table-list"></i> 8. Tabel Perbandingan Lengkap</h2>
+        <table>
+          <tr><th>Aspek</th><th>Bubble Sort</th><th>Selection Sort</th></tr>
+          <tr><td>Jumlah swap (worst)</td><td>O(n²) banyak</td><td>O(n) sedikit</td></tr>
+          <tr><td>Stability</td><td>Stable ✅</td><td>Unstable ⚠️</td></tr>
+          <tr><td>Metode</td><td>Perbandingan berpasangan</td><td>Pilih minimum/ maksimum</td></tr>
+          <tr><td>Efisiensi data besar</td><td>Sangat buruk</td><td>Buruk</td></tr>
+        </table>
+      </div>
+
+      <!-- Implementasi kode -->
+      <div id="implementation" class="card-module">
+        <h2><i class="fas fa-code"></i> 9. Implementasi Kode</h2>
+        <h3>Python - Bubble (optimasi swapped flag)</h3>
+        <div class="code-block">
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        swapped = False
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr
+        </div>
+        <h3>Python - Selection Sort</h3>
+        <div class="code-block">
+def selection_sort(arr):
+    for i in range(len(arr)):
+        min_idx = i
+        for j in range(i+1, len(arr)):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+        </div>
+      </div>
+
+      <!-- OPTIMASI tambahan -->
+      <div id="optimasi" class="card-module">
+        <h2><i class="fas fa-rocket"></i> 10. Optimasi Bubble & Selection</h2>
+        <p>Bubble bisa dioptimasi dengan <strong>flag swapped</strong> dan mengurangi batas iterasi. Selection tidak bisa jauh dioptimasi karena selalu mencari min. Untuk data >10.000, gunakan Quick Sort/Merge Sort (O(n log n)).</p>
+        <div class="highlight" style="background:#e6f7ec; padding:16px; border-radius:20px;">
+          💡 <strong>Catatan Penting:</strong> di dunia nyata, Bubble & Selection hanya untuk tujuan edukasi atau data < 1000 elemen.
+        </div>
+      </div>
+
+      <!-- kesalahan umum -->
+      <div id="common-mistakes" class="card-module">
+        <h2><i class="fas fa-exclamation-triangle"></i> 11. 5 Kesalahan Fatal</h2>
+        <ul style="margin-left: 24px;">
+          <li>❌ Index out of range (loop j sampai n-i-1).</li>
+          <li>❌ Lupa flag swapped di bubble → tanpa optimasi jadi lebih lambat.</li>
+          <li>❌ Membandingkan arr[j] > arr[j+1] untuk descending seharusnya <.</li>
+          <li>❌ Tidak memahami bahwa Selection Sort tidak stabil.</li>
+          <li>❌ Menggunakan nested loop tanpa batasan yang tepat.</li>
+        </ul>
+      </div>
+
+      <!-- QUIZ INTERAKTIF YANG LEBIH MODERN -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 12. Quiz Interaktif (Skor Langsung)</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Worst-case time complexity dari Bubble Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. O(n log n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. O(n²)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. O(n)</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>2️⃣ Manakah yang jumlah SWAP paling sedikit?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Bubble Sort</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Selection Sort</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>3️⃣ Apakah Bubble Sort bersifat stable?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Ya</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Tidak</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>4️⃣ Pada array [5, 1, 9], iterasi pertama Selection Sort akan menukar?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. 5 dan 9</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. 9 dan 1</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. 5 dan 1</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>5️⃣ Manakah yang BUKAN keunggulan Bubble Sort?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Mudah dipahami</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Stable</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Cepat untuk data 1 juta</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- JAWABAN + pembahasan tambahan -->
+      <div id="answer-key" class="card-module">
+        <h2><i class="fas fa-check-circle"></i> 13. Jawaban & Pembahasan Detail</h2>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ No 1: O(n²)</strong></summary>
+          <p>Karena nested loop, perbandingan dilakukan sebanyak n*(n-1)/2.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ No 2: Selection Sort</strong></summary>
+          <p>Selection hanya melakukan swap n-1 kali, Bubble sampai ribuan kali.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ No 3: Ya, Stable</strong></summary>
+          <p>Bubble tidak mengubah urutan elemen dengan nilai yang sama.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ No 4: 5 dan 1</strong></summary>
+          <p>Min adalah 1 di index 2, maka swap index0 (5) dengan index2 (1) → [1,5,9].</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ No 5: Cepat untuk data 1 juta (salah)</strong></summary>
+          <p>Bubble sort O(n²) ekstrim lambat pada data besar.</p>
+        </details>
+        <hr>
+        <p><i class="fas fa-lightbulb"></i> <strong>Kesimpulan Akhir:</strong> Kuasai Bubble & Selection sebagai fondasi, lalu lanjut ke Quick/Merge Sort untuk efisiensi tinggi.</p>
+      </div>
+      <footer>
+        <i class="fas fa-laptop-code"></i> Materi lengkap dari W3School & referensi algoritma | Responsive design siap untuk semua perangkat.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span><br>Anda benar-benar menguasai materi.`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%) 👍</span><br>Pelajari ulang pembahasan di atas.`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%)</span><br>Review ulang Bubble vs Selection, cek tabel perbandingan.`;
+    document.getElementById('answer-key').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

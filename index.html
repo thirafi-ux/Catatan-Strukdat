@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Data Structure</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: 'Segoe UI', sans-serif;
+            color: #2d3748;
+        }
+
+        /* NAVBAR */
+        .custom-navbar {
+            width: 92%;
+            margin: 18px auto;
+            padding: 10px 24px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: #4a5568 !important;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #718096;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* CARD WRAPPER */
+        .materi-wrapper {
+            padding-bottom: 40px;
+        }
+
+        /* CARD */
+        .materi-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+
+        .materi-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.10);
+        }
+
+        .materi-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .materi-card .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .materi-card h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .materi-card p {
+            font-size: 14px;
+            color: #718096;
+            min-height: 45px;
+            margin-bottom: 16px;
+        }
+
+        /* BUTTON */
+        .btn-custom {
+            border-radius: 12px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            background: #0d6efd;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.03);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .custom-navbar {
+                width: 95%;
+                border-radius: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">📚 Data Structure</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Materi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Quiz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Tentang</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Belajar Struktur Data</h1>
+        <p>Pilih materi dan pelajari konsep dasar hingga implementasi.</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="container materi-wrapper">
+        <div class="row g-3">
+
+            <!-- Stack -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/stack.png">
+                    <div class="card-body">
+                        <h5>Stack</h5>
+                        <p>Konsep LIFO, push, pop, dan implementasi stack.</p>
+                        <a href="page/Stack.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queue -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/queue.png">
+                    <div class="card-body">
+                        <h5>Queue</h5>
+                        <p>Konsep FIFO, enqueue, dequeue, dan penerapan queue.</p>
+                        <a href="page/Queues.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infix -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/infix prefix postfix.png">
+                    <div class="card-body">
+                        <h5>Infix, Prefix, Postfix</h5>
+                        <p>Konversi dan evaluasi ekspresi aritmatika.</p>
+                        <a href="page/Infix, Prefix and Postfix Expressions.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sorting -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/sorting.jpg">
+                    <div class="card-body">
+                        <h5>Sorting 1</h5>
+                        <p>Dasar pengurutan data menggunakan algoritma sederhana.</p>
+                        <a href="page/shorting.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/sorting.jpg">
+                    <div class="card-body">
+                        <h5>Sorting 2</h5>
+                        <p>Optimasi sorting dan analisis kompleksitas.</p>
+                        <a href="page/shorting 2.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/sorting.jpg">
+                    <div class="card-body">
+                        <h5>Sorting 3</h5>
+                        <p>Implementasi sorting lanjutan.</p>
+                        <a href="page/Sorting 3.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hashing -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/hashing.jpg">
+                    <div class="card-body">
+                        <h5>Hashing</h5>
+                        <p>Hash table, collision handling, dan lookup cepat.</p>
+                        <a href="page/hashing.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/search.jpg">
+                    <div class="card-body">
+                        <h5>Search</h5>
+                        <p>Linear search, binary search, dan efisiensinya.</p>
+                        <a href="page/search.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linked List -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/linkedlist.webp">
+                    <div class="card-body">
+                        <h5>Linked List</h5>
+                        <p>Single, double, dan circular linked list.</p>
+                        <a href="page/Link List.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tree -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card materi-card">
+                    <img src="assets/tree.jpg">
+                    <div class="card-body">
+                        <h5>Tree</h5>
+                        <p>Hierarki node, traversal, dan struktur tree.</p>
+                        <a href="page/Tree.html" class="btn btn-primary btn-custom">Pelajari</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

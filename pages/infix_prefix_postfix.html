@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Infix, Prefix, Postfix - Notasi Ekspresi | Struktur Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-calculator"></i> Infix, Prefix, Postfix: Notasi Ekspresi</h1>
+    <p>Materi lengkap tentang tiga bentuk notasi ekspresi matematika: Infix, Prefix (Polish Notation), dan Postfix (Reverse Polish Notation). Dilengkapi algoritma konversi, evaluasi, expression tree, dan implementasi kode.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> Infix</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> Prefix</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> Postfix</span>
+      <span class="tag"><i class="fas fa-code"></i> Stack</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Notasi</a>
+        <a href="#perbandingan"><i class="fas fa-chart-simple"></i> Perbandingan</a>
+        <a href="#prioritas"><i class="fas fa-sort-amount-down"></i> Prioritas Operator</a>
+        <a href="#stack"><i class="fas fa-layer-group"></i> Stack (LIFO)</a>
+        <a href="#infix-postfix"><i class="fas fa-arrow-right"></i> Infix → Postfix</a>
+        <a href="#infix-prefix"><i class="fas fa-arrow-left"></i> Infix → Prefix</a>
+        <a href="#evaluasi-postfix"><i class="fas fa-calculator"></i> Evaluasi Postfix</a>
+        <a href="#evaluasi-prefix"><i class="fas fa-calculator"></i> Evaluasi Prefix</a>
+        <a href="#konversi-lain"><i class="fas fa-exchange-alt"></i> Konversi Lainnya</a>
+        <a href="#expression-tree"><i class="fas fa-tree"></i> Expression Tree</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi</a>
+        <a href="#contoh-soal"><i class="fas fa-pencil-alt"></i> Contoh Soal</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Notasi Ekspresi</h2>
+        <p>Dalam matematika dan pemrograman, terdapat tiga cara untuk menuliskan ekspresi aritmatika/logika:</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Infix (yang umum digunakan)</strong><br>Operator berada di antara dua operand.<br>Contoh: <code>A + B</code> atau <code>A * B + C</code></div>
+          <div class="info-card"><strong>📌 Prefix (Polish Notation)</strong><br>Operator berada sebelum operand.<br>Contoh: <code>+ A B</code> atau <code>+ * A B C</code></div>
+          <div class="info-card"><strong>📌 Postfix (Reverse Polish Notation/RPN)</strong><br>Operator berada setelah operand.<br>Contoh: <code>A B +</code> atau <code>A B * C +</code></div>
+        </div>
+        <div class="diagram">
+        Contoh untuk ekspresi: (A + B) * C
+
+        Infix    : (A + B) * C
+        Prefix   : * + A B C
+        Postfix  : A B + C *
+        </div>
+        <div class="step-list">
+          <strong>🎯 Sejarah:</strong> Notasi Prefix diperkenalkan oleh Jan Łukasiewicz (1920-an), sedangkan Postfix (RPN) dipopulerkan oleh Charles Hamblin dan digunakan pada komputer HP (Hewlett-Packard) pada tahun 1960-an.
+        </div>
+      </div>
+
+      <!-- 2. Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 2. Perbandingan Ketiga Notasi</h2>
+        <table>
+          <tr><th>Aspek</th><th>Infix</th><th>Prefix</th><th>Postfix</th></tr>
+          <tr><td>Penempatan Operator</td><td>Di tengah</td><td>Di depan</td><td>Di belakang</td></tr>
+          <tr><td>Kebutuhan Kurung</td><td>Ya (untuk prioritas)</td><td>Tidak perlu</td><td>Tidak perlu</td></tr>
+          <tr><td>Mudah dibaca manusia</td><td>✅ Sangat mudah</td><td>❌ Sulit</td><td>❌ Sulit</td></tr>
+          <tr><td>Mudah diproses komputer</td><td>❌ Perlu prioritas</td><td>✅ Mudah (stack)</td><td>✅ Sangat mudah</td></tr>
+          <tr><td>Penggunaan umum</td><td>Kehidupan sehari-hari</td><td>Bahasa LISP, Compiler</td><td>Kalkulator HP, Stack Machine</td></tr>
+        </table>
+      </div>
+
+      <!-- 3. Prioritas Operator -->
+      <div id="prioritas" class="card-module">
+        <h2><i class="fas fa-sort-amount-down"></i> 3. Prioritas Operator (Precedence) & Asosiativitas</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>Level 1 (Tertinggi):</strong> ^ (pangkat) - asosiatif kanan</div>
+          <div class="info-card"><strong>Level 2:</strong> * / % - asosiatif kiri</div>
+          <div class="info-card"><strong>Level 3:</strong> + - - asosiatif kiri</div>
+          <div class="info-card"><strong>Level 4:</strong> ( ) - untuk mengubah prioritas</div>
+        </div>
+        <div class="code-block">
+Prioritas Operator (angka lebih tinggi = lebih didahulukan):
+{
+    '^': 4,  # pangkat (right associative)
+    '*': 3,
+    '/': 3,
+    '%': 3,
+    '+': 2,
+    '-': 2,
+    '(': 1
+}
+        </div>
+        <div class="step-list">
+          <strong>📌 Asosiatif Kiri:</strong> A - B - C = (A - B) - C<br>
+          <strong>📌 Asosiatif Kanan:</strong> A ^ B ^ C = A ^ (B ^ C)
+        </div>
+      </div>
+
+      <!-- 4. Stack -->
+      <div id="stack" class="card-module">
+        <h2><i class="fas fa-layer-group"></i> 4. Stack (Tumpukan) - LIFO</h2>
+        <p><strong>Stack</strong> adalah struktur data yang digunakan dalam algoritma konversi dan evaluasi ekspresi. Prinsip LIFO (Last In First Out).</p>
+        <div class="diagram">
+        Operasi Stack:
+        Push (masukkan)  → [1, 2, 3]
+        Pop (keluarkan)  → [1, 2]
+        Peek (lihat atas) → 2
+        </div>
+        <div class="code-block">
+class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        self.items.append(item)
+    
+    def pop(self):
+        return self.items.pop() if not self.is_empty() else None
+    
+    def peek(self):
+        return self.items[-1] if not self.is_empty() else None
+    
+    def is_empty(self):
+        return len(self.items) == 0
+        </div>
+      </div>
+
+      <!-- 5. Infix to Postfix (Shunting Yard Algorithm) -->
+      <div id="infix-postfix" class="card-module">
+        <h2><i class="fas fa-arrow-right"></i> 5. Algoritma Infix → Postfix</h2>
+        <p><strong>Shunting Yard Algorithm</strong> (Dijkstra) digunakan untuk mengkonversi infix ke postfix.</p>
+        <div class="step-list">
+          <strong>📝 Algoritma:</strong><br>
+          1. Baca token dari kiri ke kanan<br>
+          2. Jika token adalah operand (angka/variabel) → langsung output<br>
+          3. Jika token adalah '(' → push ke stack<br>
+          4. Jika token adalah ')' → pop stack hingga '(' ditemukan, lalu buang '(' <br>
+          5. Jika token adalah operator:<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Selama stack tidak kosong dan prioritas(top) ≥ prioritas(token) → pop ke output<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Push token ke stack<br>
+          6. Setelah semua token dibaca, pop semua isi stack ke output
+        </div>
+        <h3>Contoh: A + B * C</h3>
+        <table>
+          <tr><th>Token</th><th>Stack</th><th>Output</th></tr>
+          <tr><td>A</td><td>-</td><td>A</td></tr>
+          <tr><td>+</td><td>+</td><td>A</td></tr>
+          <tr><td>B</td><td>+</td><td>A B</td></tr>
+          <tr><td>*</td><td>+ *</td><td>A B</td></tr>
+          <tr><td>C</td><td>+ *</td><td>A B C</td></tr>
+          <tr><td>Selesai</td><td>-</td><td>A B C * +</td></tr>
+        </table>
+        <h3>Contoh dengan kurung: (A + B) * C</h3>
+        <table>
+          <tr><th>Token</th><th>Stack</th><th>Output</th></tr>
+          <tr><td>(</td><td>(</td><td>-</td></tr>
+          <tr><td>A</td><td>(</td><td>A</td></tr>
+          <tr><td>+</td><td>( +</td><td>A</td></tr>
+          <tr><td>B</td><td>( +</td><td>A B</td></tr>
+          <tr><td>)</td><td>-</td><td>A B +</td></tr>
+          <tr><td>*</td><td>*</td><td>A B +</td></tr>
+          <tr><td>C</td><td>*</td><td>A B + C</td></tr>
+          <tr><td>Selesai</td><td>-</td><td>A B + C *</td></tr>
+        </table>
+      </div>
+
+      <!-- 6. Infix to Prefix -->
+      <div id="infix-prefix" class="card-module">
+        <h2><i class="fas fa-arrow-left"></i> 6. Algoritma Infix → Prefix</h2>
+        <div class="step-list">
+          <strong>📝 Algoritma:</strong><br>
+          1. Reverse string infix<br>
+          2. Tukar '(' dengan ')' dan sebaliknya<br>
+          3. Konversi ke postfix (dengan prioritas yang disesuaikan)<br>
+          4. Reverse hasil postfix<br>
+        </div>
+        <h3>Contoh: (A + B) * C</h3>
+        <p>Langkah 1: C * ) B + A (<br>
+        Langkah 2: C * ( B + A )<br>
+        Langkah 3: Konversi ke postfix: C B A + *<br>
+        Langkah 4: Reverse → * + A B C ✅</p>
+        <div class="code-block">
+def infix_to_prefix(expression):
+    # Reverse expression
+    reversed_expr = expression[::-1]
+    # Swap parentheses
+    reversed_expr = reversed_expr.replace('(', 'temp').replace(')', '(').replace('temp', ')')
+    # Convert to postfix (modified for prefix)
+    postfix = infix_to_postfix(reversed_expr, is_prefix=True)
+    # Reverse back
+    return postfix[::-1]
+        </div>
+      </div>
+
+      <!-- 7. Evaluasi Postfix -->
+      <div id="evaluasi-postfix" class="card-module">
+        <h2><i class="fas fa-calculator"></i> 7. Evaluasi Ekspresi Postfix</h2>
+        <div class="step-list">
+          <strong>📝 Algoritma Evaluasi Postfix:</strong><br>
+          1. Baca token dari kiri ke kanan<br>
+          2. Jika token adalah operand → push ke stack<br>
+          3. Jika token adalah operator:<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Pop 2 operand dari stack (operand kanan dulu, lalu kiri)<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Lakukan operasi<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Push hasil ke stack<br>
+          4. Setelah semua token diproses, hasil ada di stack (satu elemen)
+        </div>
+        <h3>Contoh: Postfix "5 3 2 * +"</h3>
+        <table>
+          <tr><th>Token</th><th>Stack</th><th>Operasi</th></tr>
+          <tr><td>5</td><td>[5]</td><td>Push 5</td></tr>
+          <tr><td>3</td><td>[5,3]</td><td>Push 3</td></tr>
+          <tr><td>2</td><td>[5,3,2]</td><td>Push 2</td></tr>
+          <tr><td>*</td><td>[5,6]</td><td>3*2=6</td></tr>
+          <tr><td>+</td><td>[11]</td><td>5+6=11</td></tr>
+        </table>
+        <p>Hasil akhir: <strong>11</strong></p>
+        <div class="code-block">
+def evaluate_postfix(expression):
+    stack = []
+    for token in expression.split():
+        if token.isdigit() or (token[0] == '-' and token[1:].isdigit()):
+            stack.append(int(token))
+        else:
+            b = stack.pop()
+            a = stack.pop()
+            if token == '+': stack.append(a + b)
+            elif token == '-': stack.append(a - b)
+            elif token == '*': stack.append(a * b)
+            elif token == '/': stack.append(a / b)
+            elif token == '^': stack.append(a ** b)
+    return stack[0]
+        </div>
+      </div>
+
+      <!-- 8. Evaluasi Prefix -->
+      <div id="evaluasi-prefix" class="card-module">
+        <h2><i class="fas fa-calculator"></i> 8. Evaluasi Ekspresi Prefix</h2>
+        <div class="step-list">
+          <strong>📝 Algoritma Evaluasi Prefix:</strong><br>
+          1. Baca token dari KANAN ke KIRI<br>
+          2. Jika token adalah operand → push ke stack<br>
+          3. Jika token adalah operator:<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Pop 2 operand dari stack (operand kiri dulu, lalu kanan)<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Lakukan operasi<br>
+             &nbsp;&nbsp;&nbsp;&nbsp;Push hasil ke stack<br>
+          4. Setelah semua token diproses, hasil ada di stack
+        </div>
+        <h3>Contoh: Prefix "* + 5 3 2"</h3>
+        <div class="diagram">
+        Baca kanan ke kiri: 2, 3, 5, +, *
+        Stack: [2] → [2,3] → [2,3,5] → [2,8] (5+3) → [16] (8*2)
+        Hasil: 16
+        </div>
+      </div>
+
+      <!-- 9. Konversi Lainnya -->
+      <div id="konversi-lain" class="card-module">
+        <h2><i class="fas fa-exchange-alt"></i> 9. Konversi Antar Notasi</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>Postfix → Infix:</strong> Gunakan stack untuk membangun subtree, lalu cetak infix dengan kurung.</div>
+          <div class="info-card"><strong>Prefix → Infix:</strong> Sama seperti postfix, tapi baca dari kanan ke kiri.</div>
+          <div class="info-card"><strong>Postfix → Prefix:</strong> Konversi ke expression tree dulu, lalu traversal preorder.</div>
+          <div class="info-card"><strong>Prefix → Postfix:</strong> Konversi ke expression tree dulu, lalu traversal postorder.</div>
+        </div>
+        <h3>Contoh Postfix "A B + C *" → Infix</h3>
+        <div class="step-list">
+          Step 1: Push A, Push B<br>
+          Step 2: Pop B, Pop A → (A+B) push ke stack<br>
+          Step 3: Push C<br>
+          Step 4: Pop C, Pop (A+B) → (A+B)*C ✅
+        </div>
+      </div>
+
+      <!-- 10. Expression Tree -->
+      <div id="expression-tree" class="card-module">
+        <h2><i class="fas fa-tree"></i> 10. Expression Tree (Pohon Ekspresi)</h2>
+        <p><strong>Expression Tree</strong> adalah binary tree di mana leaf adalah operand dan internal node adalah operator.</p>
+        <div class="diagram">
+        Ekspresi (A + B) * C:
+              *
+             / \
+            +   C
+           / \
+          A   B
+        </div>
+        <div class="step-list">
+          <strong>📌 Traversal pada Expression Tree:</strong><br>
+          • Inorder   → Infix (A + B) * C<br>
+          • Preorder  → Prefix * + A B C<br>
+          • Postorder → Postfix A B + C *
+        </div>
+        <div class="code-block">
+class ExpressionNode:
+    def __init__(self, value, left=None, right=None):
+        self.value = value
+        self.left = left
+        self.right = right
+
+def inorder(node):
+    if node:
+        if node.left: print('(', end='')
+        inorder(node.left)
+        print(node.value, end='')
+        inorder(node.right)
+        if node.right: print(')', end='')
+        </div>
+      </div>
+
+      <!-- 11. Implementasi Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 11. Implementasi Kode Lengkap (Python)</h2>
+        <div class="code-block">
+class ExpressionConverter:
+    def __init__(self):
+        self.precedence = {'+': 2, '-': 2, '*': 3, '/': 3, '^': 4, '(': 1}
+        self.right_associative = {'^'}
+    
+    def infix_to_postfix(self, expression):
+        stack = []
+        output = []
+        
+        for char in expression:
+            if char.isalnum():  # operand
+                output.append(char)
+            elif char == '(':
+                stack.append(char)
+            elif char == ')':
+                while stack and stack[-1] != '(':
+                    output.append(stack.pop())
+                stack.pop()  # buang '('
+            else:  # operator
+                while (stack and stack[-1] != '(' and 
+                       (self.precedence[stack[-1]] > self.precedence[char] or
+                        (self.precedence[stack[-1]] == self.precedence[char] and 
+                         char not in self.right_associative))):
+                    output.append(stack.pop())
+                stack.append(char)
+        
+        while stack:
+            output.append(stack.pop())
+        
+        return ''.join(output)
+    
+    def infix_to_prefix(self, expression):
+        # Reverse expression
+        rev_expr = expression[::-1]
+        # Swap parentheses
+        rev_expr = rev_expr.replace('(', 'temp').replace(')', '(').replace('temp', ')')
+        # Convert to postfix (with modified precedence for prefix)
+        postfix = self.infix_to_postfix(rev_expr)
+        # Reverse back
+        return postfix[::-1]
+    
+    def evaluate_postfix(self, expression):
+        stack = []
+        for char in expression:
+            if char.isdigit():
+                stack.append(int(char))
+            else:
+                b = stack.pop()
+                a = stack.pop()
+                if char == '+': stack.append(a + b)
+                elif char == '-': stack.append(a - b)
+                elif char == '*': stack.append(a * b)
+                elif char == '/': stack.append(a / b)
+                elif char == '^': stack.append(a ** b)
+        return stack[0]
+
+# Contoh penggunaan
+conv = ExpressionConverter()
+infix = "A+B*C"
+print(f"Infix: {infix}")
+print(f"Postfix: {conv.infix_to_postfix(infix)}")
+print(f"Prefix: {conv.infix_to_prefix(infix)}")
+
+# Evaluasi numerik
+postfix_num = "53+82-*"
+print(f"Evaluasi {postfix_num} = {conv.evaluate_postfix(postfix_num)}")
+        </div>
+      </div>
+
+      <!-- 12. Contoh Soal -->
+      <div id="contoh-soal" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 12. Contoh Soal dan Penyelesaian</h2>
+        <div class="step-list">
+          <strong>📝 Soal 1: Konversi Infix ke Postfix</strong><br>
+          Ekspresi: A * (B + C) / D<br>
+          Jawaban: A B C + * D /<br><br>
+          
+          <strong>📝 Soal 2: Konversi Infix ke Prefix</strong><br>
+          Ekspresi: A * (B + C) / D<br>
+          Jawaban: / * A + B C D<br><br>
+          
+          <strong>📝 Soal 3: Evaluasi Postfix</strong><br>
+          Ekspresi: 6 2 / 3 4 * +<br>
+          Langkah: 6/2=3, 3*4=12, 3+12=15 → Hasil: 15<br><br>
+          
+          <strong>📝 Soal 4: Evaluasi Prefix</strong><br>
+          Ekspresi: * + 6 2 - 8 4<br>
+          Langkah: 6+2=8, 8-4=4, 8*4=32 → Hasil: 32
+        </div>
+      </div>
+
+      <!-- 13. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 13. Latihan Soal</h2>
+        <div class="step-list">
+          <strong>📝 Kerjakan soal-soal berikut:</strong><br><br>
+          1. Konversi infix <strong>(A+B)*(C-D)</strong> ke postfix!<br>
+          2. Konversi infix <strong>((A+B)/C)-(D*E)</strong> ke prefix!<br>
+          3. Evaluasi postfix: <strong>5 1 2 + 4 * + 3 -</strong><br>
+          4. Evaluasi prefix: <strong>/ + 9 3 * 4 2</strong><br>
+          5. Buat expression tree dari postfix <strong>A B C * + D /</strong>
+        </div>
+      </div>
+
+      <!-- 14. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 14. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Notasi apa yang memiliki operator di tengah operand?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Prefix</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Infix</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Postfix</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>2️⃣ Hasil konversi infix "A+B*C" ke postfix adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. ABC*+</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. AB+C*</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. ABC+*</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>3️⃣ Evaluasi postfix "3 4 + 5 *" menghasilkan?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. 35</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. 23</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. 20</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>4️⃣ Struktur data yang digunakan untuk konversi infix ke postfix adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Queue</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Stack</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Tree</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>5️⃣ Hasil dari ekspresi prefix "* + 2 3 4" adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. 14</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. 24</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. 20</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 15. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 15. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: Infix</strong></summary><p>Infix adalah notasi dengan operator di antara operand, contoh: A+B.</p></details>
+        <details><summary><strong>✅ No 2: ABC*+</strong></summary><p>A+B*C → B*C didahulukan → A (BC*) + → ABC*+</p></details>
+        <details><summary><strong>✅ No 3: 35</strong></summary><p>3+4=7, 7*5=35</p></details>
+        <details><summary><strong>✅ No 4: Stack</strong></summary><p>Stack (tumpukan) digunakan untuk menyimpan operator sementara.</p></details>
+        <details><summary><strong>✅ No 5: 20</strong></summary><p>2+3=5, 5*4=20</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. Postfix: A B + C D - *<br>
+        2. Prefix: / - + A B C * D E<br>
+        3. 5 1 2 + 4 * + 3 - = 5 3 4 * + 3 - = 5 12 + 3 - = 17 3 - = 14<br>
+        4. / + 9 3 * 4 2 = / 12 * 4 2 = / 12 8 = 1.5<br>
+        5. Tree: root / dengan left: + (A,B*C) dan right: D</p>
+      </div>
+      <footer><i class="fas fa-calculator"></i> Infix, Prefix, Postfix - Notasi Ekspresi | Referensi W3School, GeeksforGeeks, & Wikipedia</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>

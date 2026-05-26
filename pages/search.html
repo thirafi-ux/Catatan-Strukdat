@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Search Algorithm - Linear Search & Binary Search | Belajar Algoritma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* HEADER */
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* LAYOUT RESPONSIF */
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+      width: auto;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container {
+        padding: 16px;
+      }
+      .card-module {
+        padding: 20px;
+      }
+      .sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 10px;
+      }
+      .two-columns {
+        flex-direction: column;
+      }
+      .header {
+        padding: 24px 20px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 550px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-search"></i> Search Algorithm: Linear & Binary Search</h1>
+    <p>Menguasai algoritma pencarian data secara mendalam: Linear Search (pencarian berurutan) dan Binary Search (pencarian bagi dua). Dilengkapi kode, visualisasi, kompleksitas, dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> Linear: O(n)</span>
+      <span class="tag"><i class="fas fa-chart-line"></i> Binary: O(log n)</span>
+      <span class="tag"><i class="fas fa-sort"></i> Butuh Data Terurut</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi Materi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Searching</a>
+        <a href="#linear"><i class="fas fa-chart-simple"></i> Linear Search</a>
+        <a href="#linear-detail"><i class="fas fa-eye"></i> Visualisasi Linear</a>
+        <a href="#binary"><i class="fas fa-code-branch"></i> Binary Search</a>
+        <a href="#binary-detail"><i class="fas fa-chart-line"></i> Visualisasi Binary</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-simple"></i> Kompleksitas</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Kode</a>
+        <a href="#contoh-objek"><i class="fas fa-users"></i> Searching Objek</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#error"><i class="fas fa-exclamation-triangle"></i> Kesalahan Umum</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan Manual</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis Interaktif</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban & Pembahasan</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-shapes"></i> 1. Apa Itu Searching?</h2>
+        <p><strong>Searching (pencarian)</strong> adalah proses menemukan lokasi atau keberadaan suatu elemen (disebut <strong>key</strong>) di dalam kumpulan data. Searching adalah operasi fundamental dalam pemrograman yang digunakan di hampir semua aplikasi.</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Referensi W3School:</strong> Searching adalah teknik penting untuk menemukan data dengan cepat dan efisien.</div>
+          <div class="info-card"><strong>📌 Referensi GeeksforGeeks:</strong> Dua algoritma pencarian paling dasar adalah Linear Search dan Binary Search.</div>
+        </div>
+        <div class="step-list">
+          <strong>🎯 Tujuan Searching:</strong><br>
+          • Menemukan apakah data tertentu ada dalam kumpulan data<br>
+          • Mendapatkan indeks/posisi data yang dicari<br>
+          • Mempercepat pengolahan dan akses data
+        </div>
+      </div>
+
+      <!-- 2. Linear Search -->
+      <div id="linear" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 2. Linear Search (Pencarian Berurutan)</h2>
+        <p><strong>Linear Search</strong> adalah algoritma pencarian paling sederhana yang memeriksa setiap elemen data satu per satu dari awal hingga akhir hingga ditemukan atau sampai data habis.</p>
+        <div class="step-list">
+          <strong>🔄 Simulasi: Mencari angka 7 di [5, 2, 9, 7, 3]</strong><br>
+          • Index 0: 5 ≠ 7 → lanjut<br>
+          • Index 1: 2 ≠ 7 → lanjut<br>
+          • Index 2: 9 ≠ 7 → lanjut<br>
+          • Index 3: 7 = 7 → DITEMUKAN! ✅ (return index 3)
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Mudah dipahami, tidak perlu data terurut, bekerja untuk semua tipe data.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Lambat untuk data besar (O(n)), harus memeriksa semua elemen jika data tidak ada.</div>
+        </div>
+      </div>
+
+      <!-- 3. Visualisasi Linear Search Detail -->
+      <div id="linear-detail" class="card-module">
+        <h2><i class="fas fa-eye"></i> 3. Visualisasi Detail Linear Search</h2>
+        <div class="code-block">
+Linear Search - Langkah demi langkah (array: [10, 23, 45, 70, 11, 15], cari: 70)
+
+Iterasi 1: bandingkan 10 == 70 ? ❌
+Iterasi 2: bandingkan 23 == 70 ? ❌
+Iterasi 3: bandingkan 45 == 70 ? ❌
+Iterasi 4: bandingkan 70 == 70 ? ✅ DITEMUKAN pada index ke-3
+
+Jumlah perbandingan: 4 (worst case n=6 → 6 perbandingan jika data tidak ada)
+        </div>
+        <div class="step-list">
+          <strong>⏱️ Kompleksitas Linear Search:</strong><br>
+          • Best Case: O(1) - data ditemukan di awal<br>
+          • Average Case: O(n) - rata-rata mencari di tengah<br>
+          • Worst Case: O(n) - data di akhir atau tidak ada
+        </div>
+      </div>
+
+      <!-- 4. Binary Search -->
+      <div id="binary" class="card-module">
+        <h2><i class="fas fa-code-branch"></i> 4. Binary Search (Pencarian Bagi Dua)</h2>
+        <p><strong>Binary Search</strong> adalah algoritma pencarian yang bekerja dengan cara membagi area pencarian menjadi dua bagian secara berulang. <span class="badge-blue">⚠️ Syarat: DATA HARUS TERURUT!</span></p>
+        <div class="step-list">
+          <strong>🔄 Simulasi: Mencari angka 7 di [1, 3, 5, 7, 9, 11, 13] (sudah terurut)</strong><br>
+          • left=0, right=6, mid=3 → data[3]=7 → 7 == 7 → DITEMUKAN! ✅
+        </div>
+        <div class="step-list">
+          <strong>🔄 Simulasi lebih kompleks: cari 2 di [1, 3, 5, 7, 9]</strong><br>
+          • left=0, right=4, mid=2 → data[2]=5, 2 < 5 → right=1<br>
+          • left=0, right=1, mid=0 → data[0]=1, 2 > 1 → left=1<br>
+          • left=1, right=1, mid=1 → data[1]=3, 2 < 3 → right=0<br>
+          • left > right → DATA TIDAK DITEMUKAN ❌
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Sangat cepat (O(log n)), efisien untuk data besar.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Data harus terurut, tidak bisa untuk struktur data linked list (tanpa akses acak).</div>
+        </div>
+      </div>
+
+      <!-- 5. Visualisasi Binary Search Detail -->
+      <div id="binary-detail" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 5. Visualisasi Detail Binary Search</h2>
+        <div class="code-block">
+Binary Search - Langkah demi langkah (array: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], cari: 23)
+
+Step 1: left=0, right=9, mid=4 → data[4]=16, 23 > 16 → left=5
+Step 2: left=5, right=9, mid=7 → data[7]=56, 23 < 56 → right=6
+Step 3: left=5, right=6, mid=5 → data[5]=23 → 23 == 23 ✅ DITEMUKAN!
+
+Jumlah perbandingan: 3 kali (sangat efisien!)
+        </div>
+        <div class="step-list">
+          <strong>⏱️ Kompleksitas Binary Search:</strong><br>
+          • Best Case: O(1) - data tepat di tengah<br>
+          • Average Case: O(log n) - setiap langkah membagi data menjadi setengah<br>
+          • Worst Case: O(log n) - sampai tidak ada data tersisa
+        </div>
+      </div>
+
+      <!-- 6. Tabel Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-table-list"></i> 6. Perbandingan Linear Search vs Binary Search</h2>
+        <table>
+          <tr><th>Aspek</th><th>Linear Search</th><th>Binary Search</th></tr>
+          <tr><td>Kecepatan (n=1.000.000)</td><td>~1.000.000 langkah</td><td>~20 langkah</td>
+          <tr><td>Kompleksitas Waktu</td><td>O(n)</td><td>O(log n)</td>
+          <tr><td>Syarat Data</td><td>Tidak perlu terurut</td><td>WAJIB terurut ✅</td>
+          <tr><td>Implementasi</td><td>Sangat mudah</td><td>Sedang (perlu pemahaman logika)</td>
+          <tr><td>Metode Kerja</td><td>Sequential (berurutan)</td><td>Divide and Conquer</td>
+          <tr><td>Cocok untuk</td><td>Data kecil, data tidak terurut</td><td>Data besar, data statis/terurut</td>
+          <tr><td>Struktur Data</td><td>Semua jenis (array, linked list)</td><td>Hanya yang akses acak (array)</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 7. Kompleksitas Waktu -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 7. Analisis Kompleksitas (Big O)</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>📊 Linear Search O(n):</strong> Waktu pencarian linear terhadap jumlah data. Jika data 10x lipat, waktu 10x lebih lama.</div>
+          <div class="info-card"><strong>📊 Binary Search O(log n):</strong> Waktu pencarian logaritmik. Jika data 1 juta (10⁶), hanya perlu ~20 langkah!</div>
+        </div>
+        <div class="highlight" style="background:#e6f7ec; padding:16px; border-radius:20px;">
+          💡 <strong>Contoh perbandingan nyata:</strong> Mencari buku di perpustakaan dengan 1.000.000 buku:<br>
+          • Linear Search: perlu periksa satu per satu hingga 1.000.000 buku.<br>
+          • Binary Search (jika buku terurut): cukup ~20 kali cek!
+        </div>
+      </div>
+
+      <!-- 8. Implementasi Kode Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 8. Implementasi Kode (Python & JavaScript)</h2>
+        <h3>🐍 Python - Linear Search</h3>
+        <div class="code-block">
+def linear_search(arr, target):
+    """
+    Linear Search - mencari target dalam array
+    Return: index jika ditemukan, -1 jika tidak ditemukan
+    """
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+# Contoh penggunaan
+data = [5, 2, 9, 7, 3, 1, 8]
+target = 7
+result = linear_search(data, target)
+print(f"Data {target} ditemukan di index {result}")  # Output: index 3
+        </div>
+
+        <h3>🐍 Python - Binary Search (Iteratif)</h3>
+        <div class="code-block">
+def binary_search(arr, target):
+    """
+    Binary Search - WAJIB data sudah terurut ASCENDING
+    Return: index jika ditemukan, -1 jika tidak ditemukan
+    """
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        
+        if arr[mid] == target:
+            return mid
+        elif target < arr[mid]:
+            right = mid - 1  # cari di kiri
+        else:
+            left = mid + 1   # cari di kanan
+    
+    return -1
+
+# Contoh penggunaan (data HARUS terurut!)
+data_sorted = [1, 2, 3, 5, 7, 8, 9]
+target = 7
+result = binary_search(data_sorted, target)
+print(f"Data {target} ditemukan di index {result}")  # Output: index 4
+        </div>
+
+        <h3>🐍 Python - Binary Search (Rekursif)</h3>
+        <div class="code-block">
+def binary_search_recursive(arr, target, left, right):
+    if left > right:
+        return -1
+    
+    mid = (left + right) // 2
+    
+    if arr[mid] == target:
+        return mid
+    elif target < arr[mid]:
+        return binary_search_recursive(arr, target, left, mid - 1)
+    else:
+        return binary_search_recursive(arr, target, mid + 1, right)
+
+data_sorted = [1, 2, 3, 5, 7, 8, 9]
+print(binary_search_recursive(data_sorted, 7, 0, len(data_sorted)-1))  # Output: 4
+        </div>
+
+        <h3>🟨 JavaScript Version</h3>
+        <div class="code-block">
+// Linear Search JS
+function linearSearch(arr, target) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) return i;
+    }
+    return -1;
+}
+
+// Binary Search JS (Iteratif)
+function binarySearch(arr, target) {
+    let left = 0, right = arr.length - 1;
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2);
+        if (arr[mid] === target) return mid;
+        else if (target < arr[mid]) right = mid - 1;
+        else left = mid + 1;
+    }
+    return -1;
+}
+        </div>
+      </div>
+
+      <!-- 9. Searching Data Objek -->
+      <div id="contoh-objek" class="card-module">
+        <h2><i class="fas fa-users"></i> 9. Searching Data Objek (Mahasiswa/Buku)</h2>
+        <p>Seringkali kita perlu mencari data dalam bentuk objek/dictionary berdasarkan atribut tertentu.</p>
+        <div class="code-block">
+# Linear Search pada data mahasiswa
+mahasiswa = [
+    {"nama": "Andi", "nim": 101, "nilai": 85},
+    {"nama": "Budi", "nim": 102, "nilai": 78},
+    {"nama": "Citra", "nim": 103, "nilai": 92},
+    {"nama": "Dina", "nim": 104, "nilai": 88}
+]
+
+def cari_mahasiswa_by_nim(data, target_nim):
+    for i, mhs in enumerate(data):
+        if mhs["nim"] == target_nim:
+            return i, mhs
+    return -1, None
+
+index, hasil = cari_mahasiswa_by_nim(mahasiswa, 103)
+if index != -1:
+    print(f"Ditemukan di index {index}: {hasil}")
+else:
+    print("Mahasiswa tidak ditemukan")
+
+# Binary Search untuk objek (data harus terurut berdasarkan atribut pencarian)
+from operator import itemgetter
+
+mahasiswa_sorted = sorted(mahasiswa, key=itemgetter("nilai"))  # urut berdasarkan nilai
+print("Data mahasiswa terurut berdasarkan nilai:", mahasiswa_sorted)
+        </div>
+      </div>
+
+      <!-- 10. Studi Kasus -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 10. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>📞 Kontak HP:</strong> Linear Search digunakan untuk mencari kontak dengan nama (data kecil, tidak perlu terurut).</div>
+          <div class="info-card"><strong>📚 Kamus/Buku:</strong> Binary Search digunakan karena kata sudah terurut alfabetis.</div>
+          <div class="info-card"><strong>💾 Database Index:</strong> Binary Search digunakan pada indeks database B-Tree.</div>
+          <div class="info-card"><strong>🎮 Game Leaderboard:</strong> Binary Search untuk mencari peringkat pemain.</div>
+        </div>
+      </div>
+
+      <!-- 11. Kesalahan Umum -->
+      <div id="error" class="card-module">
+        <h2><i class="fas fa-exclamation-triangle"></i> 11. Kesalahan Umum pada Binary Search</h2>
+        <ul>
+          <li>❌ <strong>Lupa mengurutkan data</strong> - Binary Search WAJIB menggunakan data terurut!</li>
+          <li>❌ <strong>Salah perhitungan mid</strong> - Gunakan (left+right)//2, bisa overflow jika menggunakan (left+right)/2 pada bahasa tertentu.</li>
+          <li>❌ <strong>Infinite loop</strong> - Lupa mengupdate left/right, atau kondisi while yang salah.</li>
+          <li>❌ <strong>Salah menentukan kondisi</strong> - Gunakan while left <= right, bukan while left < right.</li>
+          <li>❌ <strong>Data duplikat tidak ditangani</strong> - Binary Search standar mengembalikan salah satu indeks saja.</li>
+        </ul>
+        <div class="highlight" style="background:#fee2e2; border-left-color:#dc2626; margin-top:16px;">
+          ⚠️ <strong>Peringatan:</strong> Binary Search TIDAK akan bekerja dengan benar jika data belum di-sort! Selalu pastikan data terurut sebelum menggunakan Binary Search.
+        </div>
+      </div>
+
+      <!-- 12. Latihan Manual -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 12. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol style="margin-left: 20px;">
+            <li>Dengan Linear Search, berapa langkah yang diperlukan untuk mencari angka 30 pada array [15, 22, 30, 45, 67, 89, 12, 5]?</li>
+            <li>Dengan Binary Search, cari angka 45 pada array terurut [5, 12, 15, 22, 30, 45, 67, 89]. Tuliskan langkah-langkahnya (left, right, mid setiap iterasi)!</li>
+            <li>Jika array memiliki 1.048.576 elemen (2²⁰), berapa maksimal langkah yang diperlukan Binary Search? Mengapa?</li>
+            <li>Kapan sebaiknya menggunakan Linear Search daripada Binary Search?</li>
+          </ol>
+        </div>
+        <p>Jawaban ada di bagian bawah (klik Jawaban & Pembahasan).</p>
+      </div>
+
+      <!-- 13. KUIS INTERAKTIF -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 13. Kuis Interaktif (Skor Langsung)</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="C">
+            <p>1️⃣ Apa kompleksitas waktu dari Linear Search (worst-case)?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. O(1)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. O(log n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="D"> D. O(n log n)</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>2️⃣ Apa syarat WAJIB agar Binary Search dapat bekerja?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Data harus unik</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Data harus TERURUT</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Data harus bilangan bulat</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="D"> D. Data harus genap</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>3️⃣ Jika array memiliki 1.000.000 data, maksimal langkah Binary Search?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. 1.000.000 langkah</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. 500.000 langkah</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Sekitar 20 langkah</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="D"> D. 100 langkah</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>4️⃣ Algoritma mana yang TIDAK memerlukan data terurut?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. Linear Search</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. Binary Search</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. Keduanya</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="D"> D. Tidak ada</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>5️⃣ Jika data sudah terurut dan sangat besar (jutaan data), algoritma terbaik adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. Linear Search</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. Binary Search</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Keduanya sama cepat</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 14. Jawaban + Pembahasan -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-circle"></i> 14. Jawaban & Pembahasan Lengkap</h2>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 1: O(n)</strong></summary>
+          <p>Linear Search worst-case memeriksa seluruh n elemen, sehingga kompleksitasnya O(n).</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 2: Data harus TERURUT</strong></summary>
+          <p>Binary Search bekerja dengan membagi area pencarian, hanya valid jika data sudah terurut.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 3: Sekitar 20 langkah</strong></summary>
+          <p>Karena 2²⁰ ≈ 1.000.000, Binary Search membutuhkan maksimal log₂(1.000.000) ≈ 20 langkah.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 4: Linear Search</strong></summary>
+          <p>Linear Search bekerja pada data apapun, tidak peduli urutan.</p>
+        </details>
+        <details style="margin-bottom: 12px; background:#f1f5f9; border-radius:18px; padding:12px;">
+          <summary><strong>✅ Jawaban Kuis No 5: Binary Search</strong></summary>
+          <p>Untuk data besar terurut, Binary Search jauh lebih efisien (O(log n) vs O(n)).</p>
+        </details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan Manual:</strong></p>
+        <ol>
+          <li>Linear Search: 3 langkah (index 0=15, index1=22, index2=30 → ditemukan)</li>
+          <li>Binary Search cari 45: left=0,right=7,mid=3(22) → 45>22 → left=4; left=4,right=7,mid=5(45) → DITEMUKAN di index5</li>
+          <li>Maksimal 21 langkah (log₂ 1.048.576 = 20, plus 1 langkah terakhir)</li>
+          <li>Gunakan Linear Search untuk data kecil, data tidak terurut, atau struktur data linked list.</li>
+        </ol>
+        <div class="highlight" style="background:#dbeafe; margin-top:20px;">
+          🚀 <strong>Referensi W3School & GeeksforGeeks:</strong> Kuasai Linear Search dan Binary Search sebagai fondasi algoritma pencarian sebelum mempelajari teknik lanjutan seperti Jump Search, Interpolation Search, atau Exponential Search.
+        </div>
+      </div>
+
+      <footer>
+        <i class="fas fa-search"></i> Search Algorithm: Linear Search & Binary Search | Desain responsif terintegrasi | Siap untuk belajar mandiri.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉<br>Anda menguasai Linear Search & Binary Search!</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%) 👍<br>Pelajari lagi tabel perbandingan dan kompleksitas.</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%)<br>Yuk review ulang materi Linear Search & Binary Search.</span>`;
+    document.getElementById('jawaban').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stack - Struktur Data LIFO | Tumpukan Lengkap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(245,158,11,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #fef3c7;
+      color: #d97706;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #f59e0b;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #d97706;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #f59e0b;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #f59e0b;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #f59e0b;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #d97706;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-layer-group"></i> Stack: Struktur Data LIFO</h1>
+    <p>Materi lengkap Stack (Tumpukan) dari dasar hingga mahir. Dilengkapi implementasi (List, Deque, LifoQueue, Linked List), aplikasi stack (balancing parentheses, reverse string, undo/redo, evaluasi ekspresi, DFS), dan kuis interaktif.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> LIFO</span>
+      <span class="tag"><i class="fas fa-layer-group"></i> Push/Pop</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Linked List</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Stack</a>
+        <a href="#operasi"><i class="fas fa-tools"></i> Operasi Dasar</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi Stack</a>
+        <a href="#aplikasi"><i class="fas fa-cogs"></i> Aplikasi Stack</a>
+        <a href="#balancing"><i class="fas fa-code-branch"></i> Balanced Parentheses</a>
+        <a href="#reverse"><i class="fas fa-arrow-rotate-left"></i> Reverse String</a>
+        <a href="#evaluasi"><i class="fas fa-calculator"></i> Evaluasi Ekspresi</a>
+        <a href="#infix-postfix"><i class="fas fa-exchange-alt"></i> Infix ke Postfix</a>
+        <a href="#dfs"><i class="fas fa-tree"></i> DFS dengan Stack</a>
+        <a href="#undo"><i class="fas fa-undo-alt"></i> Undo/Redo</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan</a>
+        <a href="#kompleksitas"><i class="fas fa-chart-line"></i> Kompleksitas</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian Stack -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Stack</h2>
+        <p><strong>Stack (Tumpukan)</strong> adalah struktur data linear yang bekerja dengan prinsip <strong>LIFO (Last In First Out)</strong> — elemen yang terakhir masuk akan pertama kali keluar. Sama seperti tumpukan piring atau tumpukan buku.</p>
+        <div class="diagram">
+        Ilustrasi Stack:
+        ┌─────────────────┐
+        │      TOP        │
+        │    [30]  ← Push │
+        │    [20]         │
+        │    [10]         │
+        │    BOTTOM       │
+        └─────────────────┘
+        Pop() → mengeluarkan 30
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Analogi Dunia Nyata:</strong> Tumpukan piring, tumpukan buku, stack of plates, undo/redo pada editor.</div>
+          <div class="info-card"><strong>📌 Prinsip LIFO:</strong> Yang terakhir diletakkan di atas, pertama kali diambil.</div>
+        </div>
+      </div>
+
+      <!-- 2. Operasi Dasar -->
+      <div id="operasi" class="card-module">
+        <h2><i class="fas fa-tools"></i> 2. Operasi Dasar Stack</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>🔹 Push</strong><br>Menambahkan elemen ke atas stack (top).<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 Pop</strong><br>Menghapus dan mengembalikan elemen teratas.<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 Peek / Top</strong><br>Melihat elemen teratas tanpa menghapus.<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 isEmpty</strong><br>Memeriksa apakah stack kosong.<br>Kompleksitas: O(1)</div>
+          <div class="info-card"><strong>🔹 Size</strong><br>Menghitung jumlah elemen dalam stack.<br>Kompleksitas: O(1)</div>
+        </div>
+        <div class="diagram">
+        Operasi pada Stack:
+        Stack: [10, 20, 30]  (top = 30)
+        
+        Push(40): [10, 20, 30, 40]  (top = 40)
+        Pop(): [10, 20, 30]  (menghapus 40)
+        Peek(): mengembalikan 30 tanpa menghapus
+        </div>
+      </div>
+
+      <!-- 3. Implementasi Stack -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 3. Implementasi Stack dengan Python</h2>
+        
+        <h3>Method 1: Menggunakan List</h3>
+        <div class="code-block">
+class StackList:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        self.items.append(item)  # O(1) amortized
+    
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()  # O(1)
+        return None
+    
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+        return None
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+    
+    def display(self):
+        print("Bottom →", self.items, "← Top")
+
+# Penggunaan
+stack = StackList()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+print(stack.pop())  # 30
+print(stack.peek())  # 20
+        </div>
+
+        <h3>Method 2: Menggunakan collections.deque</h3>
+        <div class="code-block">
+from collections import deque
+
+class StackDeque:
+    def __init__(self):
+        self.items = deque()
+    
+    def push(self, item):
+        self.items.append(item)  # O(1)
+    
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()  # O(1)
+        return None
+    
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+        return None
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+
+# deque lebih efisien untuk stack karena operasi append/pop di kedua ujung O(1)
+        </div>
+
+        <h3>Method 3: Menggunakan queue.LifoQueue (thread-safe)</h3>
+        <div class="code-block">
+from queue import LifoQueue
+
+stack = LifoQueue(maxsize=10)
+stack.put(10)      # push
+stack.put(20)
+stack.put(30)
+print(stack.get()) # pop → 30
+print(stack.qsize())  # size
+print(stack.empty())  # is_empty
+
+# Kelebihan: thread-safe untuk multi-threading
+        </div>
+
+        <h3>Method 4: Stack dengan Linked List</h3>
+        <div class="code-block">
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class StackLinkedList:
+    def __init__(self):
+        self.top = None
+        self._size = 0
+    
+    def push(self, data):
+        new_node = Node(data)
+        new_node.next = self.top
+        self.top = new_node
+        self._size += 1
+    
+    def pop(self):
+        if self.is_empty():
+            return None
+        data = self.top.data
+        self.top = self.top.next
+        self._size -= 1
+        return data
+    
+    def peek(self):
+        return self.top.data if self.top else None
+    
+    def is_empty(self):
+        return self.top is None
+    
+    def size(self):
+        return self._size
+
+# Kelebihan: dynamic size, semua operasi O(1)
+        </div>
+
+        <h3>Method 5: Bounded Stack (dengan kapasitas terbatas)</h3>
+        <div class="code-block">
+class BoundedStack:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.items = []
+    
+    def push(self, item):
+        if self.size() >= self.capacity:
+            raise OverflowError("Stack Overflow! Kapasitas penuh.")
+        self.items.append(item)
+    
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("Stack Underflow! Stack kosong.")
+        return self.items.pop()
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def is_full(self):
+        return len(self.items) == self.capacity
+    
+    def size(self):
+        return len(self.items)
+
+# Digunakan ketika ada batasan memori
+        </div>
+      </div>
+
+      <!-- 4. Aplikasi Stack -->
+      <div id="aplikasi" class="card-module">
+        <h2><i class="fas fa-cogs"></i> 4. Aplikasi Stack di Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>↩️ Undo/Redo:</strong> Setiap aksi di-push ke stack, undo = pop.</div>
+          <div class="info-card"><strong>🌐 Browser Back/Forward:</strong> History URL disimpan di stack.</div>
+          <div class="info-card"><strong>📝 Balanced Parentheses:</strong> Cek kurung seimbang pada kode/ekspresi.</div>
+          <div class="info-card"><strong>🔄 Reverse String:</strong> Push karakter lalu pop untuk membalik.</div>
+          <div class="info-card"><strong>⚙️ Evaluasi Ekspresi:</strong> Postfix/Prefix evaluation.</div>
+          <div class="info-card"><strong>🧠 Function Call Stack:</strong> Rekursi dan pemanggilan fungsi.</div>
+          <div class="info-card"><strong>🔍 DFS (Depth First Search):</strong> Algoritma graph traversal.</div>
+          <div class="info-card"><strong>🎯 Backtracking:</strong> Maze solving, N-Queens.</div>
+        </div>
+      </div>
+
+      <!-- 5. Balanced Parentheses -->
+      <div id="balancing" class="card-module">
+        <h2><i class="fas fa-code-branch"></i> 5. Balanced Parentheses (Kurung Seimbang)</h2>
+        <p>Stack digunakan untuk memeriksa apakah kurung buka dan tutup dalam ekspresi seimbang.</p>
+        <div class="code-block">
+def is_balanced(expression):
+    stack = []
+    matching = {')': '(', '}': '{', ']': '['}
+    
+    for char in expression:
+        if char in '({[':
+            stack.append(char)
+        elif char in ')}]':
+            if not stack:
+                return False
+            if stack[-1] != matching[char]:
+                return False
+            stack.pop()
+    
+    return len(stack) == 0
+
+# Contoh
+print(is_balanced("({[]})"))  # True
+print(is_balanced("({[}])"))  # False
+print(is_balanced("((()))"))  # True
+        </div>
+        <div class="diagram">
+Proses "({[]})":
+Push '(' → stack: ['(']
+Push '{' → stack: ['(', '{']
+Push '[' → stack: ['(', '{', '[']
+Pop ']' → stack: ['(', '{']
+Pop '}' → stack: ['(']
+Pop ')' → stack: []
+Hasil: Balance ✅
+        </div>
+      </div>
+
+      <!-- 6. Reverse String -->
+      <div id="reverse" class="card-module">
+        <h2><i class="fas fa-arrow-rotate-left"></i> 6. Reverse String dengan Stack</h2>
+        <div class="code-block">
+def reverse_string(text):
+    stack = []
+    for char in text:
+        stack.append(char)
+    
+    result = ""
+    while stack:
+        result += stack.pop()
+    
+    return result
+
+print(reverse_string("PYTHON"))  # NOHTYP
+print(reverse_string("STACK"))   # KCATS
+        </div>
+        <div class="diagram">
+Proses reverse "ABC":
+Push A → stack: [A]
+Push B → stack: [A,B]
+Push C → stack: [A,B,C]
+Pop C → result: C
+Pop B → result: CB
+Pop A → result: CBA ✅
+        </div>
+      </div>
+
+      <!-- 7. Evaluasi Ekspresi Postfix -->
+      <div id="evaluasi" class="card-module">
+        <h2><i class="fas fa-calculator"></i> 7. Evaluasi Ekspresi Postfix dengan Stack</h2>
+        <div class="code-block">
+def evaluate_postfix(expression):
+    stack = []
+    operators = {'+', '-', '*', '/', '^'}
+    
+    for token in expression.split():
+        if token.isdigit() or (token[0] == '-' and token[1:].isdigit()):
+            stack.append(int(token))
+        elif token in operators:
+            b = stack.pop()
+            a = stack.pop()
+            if token == '+': stack.append(a + b)
+            elif token == '-': stack.append(a - b)
+            elif token == '*': stack.append(a * b)
+            elif token == '/': stack.append(a / b)
+            elif token == '^': stack.append(a ** b)
+    
+    return stack[0]
+
+print(evaluate_postfix("5 3 2 * +"))    # 5 + (3*2) = 11
+print(evaluate_postfix("6 2 / 3 4 * +")) # (6/2) + (3*4) = 15
+print(evaluate_postfix("5 1 2 + 4 * + 3 -")) # 5 + ((1+2)*4) - 3 = 14
+        </div>
+      </div>
+
+      <!-- 8. Infix to Postfix -->
+      <div id="infix-postfix" class="card-module">
+        <h2><i class="fas fa-exchange-alt"></i> 8. Konversi Infix ke Postfix dengan Stack</h2>
+        <div class="code-block">
+def infix_to_postfix(expression):
+    precedence = {'+': 2, '-': 2, '*': 3, '/': 3, '^': 4}
+    stack = []
+    output = []
+    
+    for char in expression:
+        if char.isalnum():  # operand
+            output.append(char)
+        elif char == '(':
+            stack.append(char)
+        elif char == ')':
+            while stack and stack[-1] != '(':
+                output.append(stack.pop())
+            stack.pop()  # buang '('
+        else:  # operator
+            while (stack and stack[-1] != '(' and 
+                   precedence.get(stack[-1], 0) >= precedence.get(char, 0)):
+                output.append(stack.pop())
+            stack.append(char)
+    
+    while stack:
+        output.append(stack.pop())
+    
+    return ''.join(output)
+
+print(infix_to_postfix("A+B*C"))      # ABC*+
+print(infix_to_postfix("(A+B)*C"))    # AB+C*
+print(infix_to_postfix("A*(B+C)/D"))  # ABC+*D/
+        </div>
+      </div>
+
+      <!-- 9. DFS dengan Stack -->
+      <div id="dfs" class="card-module">
+        <h2><i class="fas fa-tree"></i> 9. Depth First Search (DFS) dengan Stack</h2>
+        <div class="code-block">
+def dfs_graph(graph, start):
+    visited = set()
+    stack = [start]
+    result = []
+    
+    while stack:
+        node = stack.pop()
+        if node not in visited:
+            visited.add(node)
+            result.append(node)
+            # Tambahkan tetangga ke stack (urutan terbalik untuk urutan yang benar)
+            for neighbor in reversed(graph.get(node, [])):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+    
+    return result
+
+# Contoh graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+print(dfs_graph(graph, 'A'))  # ['A', 'B', 'D', 'E', 'F', 'C']
+        </div>
+      </div>
+
+      <!-- 10. Undo/Redo -->
+      <div id="undo" class="card-module">
+        <h2><i class="fas fa-undo-alt"></i> 10. Implementasi Undo/Redo dengan Stack</h2>
+        <div class="code-block">
+class UndoRedoManager:
+    def __init__(self):
+        self.undo_stack = []
+        self.redo_stack = []
+    
+    def action(self, data):
+        self.undo_stack.append(data)
+        self.redo_stack.clear()  # clear redo setelah aksi baru
+        print(f"Melakukan: {data}")
+    
+    def undo(self):
+        if not self.undo_stack:
+            print("Tidak ada yang bisa di-undo")
+            return
+        action = self.undo_stack.pop()
+        self.redo_stack.append(action)
+        print(f"Undo: {action}")
+    
+    def redo(self):
+        if not self.redo_stack:
+            print("Tidak ada yang bisa di-redo")
+            return
+        action = self.redo_stack.pop()
+        self.undo_stack.append(action)
+        print(f"Redo: {action}")
+
+# Contoh penggunaan
+manager = UndoRedoManager()
+manager.action("Tulis 'Halo'")
+manager.action("Tulis 'Dunia'")
+manager.undo()  # Undo "Tulis 'Dunia'"
+manager.redo()  # Redo "Tulis 'Dunia'"
+        </div>
+      </div>
+
+      <!-- 11. Perbandingan -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-chart-gantt"></i> 11. Perbandingan Implementasi Stack</h2>
+        <table>
+          <tr><th>Implementasi</th><th>Push</th><th>Pop</th><th>Keunggulan</th><th>Kekurangan</th></tr>
+          <tr><td>List</th><td>O(1) amortized</th><td>O(1)</th><td>Sederhana, built-in</th><td>Amortized, resize cost</th></tr>
+          <tr><td>deque</th><td>O(1)</th><td>O(1)</th><td>Stabil, memory efficient</th><td>Perlu import</th></tr>
+          <tr><td>LifoQueue</th><td>O(1)</th><td>O(1)</th><td>Thread-safe</th><td>Overhead untuk single thread</th></tr>
+          <tr><td>Linked List</th><td>O(1)</th><td>O(1)</th><td>Dynamic, no resize</th>}.\]
+
+          <th>Extra memory per node</th>
+
+          </tr>
+        </table>
+      </div>
+
+      <!-- 12. Kompleksitas -->
+      <div id="kompleksitas" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 12. Kompleksitas Waktu</h2>
+        <table>
+          <tr><th>Operasi</th><th>Array-based Stack</th><th>Linked List Stack</th></tr>
+          <tr><td>Push</th><td>O(1) amortized</th><td>O(1)</th></tr>
+          <tr><td>Pop</th><td>O(1)</th><td>O(1)</th></tr>
+          <tr><td>Peek</th><td>O(1)</th><td>O(1)</th></tr>
+          <tr><td>isEmpty</th><td>O(1)</th><td>O(1)</th></tr>
+          <tr><td>Size</th><td>O(1)</th><td>O(n) jika tanpa variabel size</th></tr>
+        </table>
+        <div class="step-list">
+          <strong>📌 Spesial: Stack Overflow & Stack Underflow</strong><br>
+          • <strong>Stack Overflow:</strong> Terjadi saat push ke stack yang sudah penuh (bounded stack)<br>
+          • <strong>Stack Underflow:</strong> Terjadi saat pop dari stack kosong
+        </div>
+      </div>
+
+      <!-- 13. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 13. Latihan Soal</h2>
+        <div class="step-list">
+          <strong>📝 Kerjakan soal-soal berikut:</strong><br><br>
+          1. Jika stack berisi [5, 10, 15, 20] (top=20), lakukan push(25) lalu pop() dua kali. Berapa isi stack akhir?<br>
+          2. Implementasikan fungsi untuk mengecek apakah string palindrom menggunakan stack!<br>
+          3. Evaluasi postfix: "7 8 + 3 2 + /"<br>
+          4. Konversi infix "A*(B+C)-D/E" ke postfix!<br>
+          5. Apa yang terjadi jika kita melakukan pop() pada stack kosong?
+        </div>
+      </div>
+
+      <!-- 14. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 14. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Prinsip kerja Stack adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. FIFO (First In First Out)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. LIFO (Last In First Out)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. FILO (First In Last Out)</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>2️⃣ Operasi menambah elemen ke stack disebut?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Pop</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Peek</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Push</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>3️⃣ Untuk melihat elemen teratas tanpa menghapus menggunakan?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Peek / Top</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Pop</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Push</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>4️⃣ String "hello" dibalik menggunakan stack menjadi?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. hello</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. olleh</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. h e l l o</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>5️⃣ Algoritma mana yang menggunakan Stack untuk traversal?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. DFS (Depth First Search)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. BFS (Breadth First Search)</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Binary Search</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 15. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 15. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: LIFO</strong></summary><p>Stack bekerja dengan prinsip Last In First Out (yang terakhir masuk pertama keluar).</p></details>
+        <details><summary><strong>✅ No 2: Push</strong></summary><p>Push = menambah elemen, Pop = menghapus elemen.</p></details>
+        <details><summary><strong>✅ No 3: Peek / Top</strong></summary><p>Peek melihat elemen teratas tanpa menghapusnya dari stack.</p></details>
+        <details><summary><strong>✅ No 4: olleh</strong></summary><p>Push h,e,l,l,o lalu pop semua → o,l,l,e,h</p></details>
+        <details><summary><strong>✅ No 5: DFS (Depth First Search)</strong></summary><p>DFS menggunakan stack, BFS menggunakan queue.</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. Awal [5,10,15,20], push(25)→[5,10,15,20,25], pop()→[5,10,15,20], pop()→[5,10,15]<br>
+        2. Palindrom: push setengah, bandingkan dengan sisa<br>
+        3. 7+8=15, 3+2=5, 15/5=3<br>
+        4. A*(B+C)-D/E → ABC+*DE/-<br>
+        5. Stack Underflow (error/kosong)</p>
+      </div>
+      <footer><i class="fas fa-layer-group"></i> Stack - Struktur Data LIFO | Referensi W3School, GeeksforGeeks, & Python Documentation</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hashing - Hash Table | Struktur Data untuk Pencarian Cepat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #475569;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      flex: 1.2;
+      min-width: 240px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #334155;
+      padding: 10px 10px;
+      border-radius: 14px;
+      transition: all 0.2s;
+      font-weight: 500;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .sidebar nav a i {
+      width: 22px;
+      font-size: 1rem;
+      color: #5b6e8c;
+    }
+    .sidebar nav a:hover {
+      background: #f1f5f9;
+      color: #2563eb;
+    }
+
+    .main-content {
+      flex: 3;
+      min-width: 0;
+    }
+    .card-module {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+    .card-module h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-module h2 i {
+      color: #3b82f6;
+      font-size: 1.6rem;
+    }
+    .card-module h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 12px 0;
+      color: #1e293b;
+    }
+    .card-module p {
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .code-block {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 18px 0;
+      border-left: 4px solid #3b82f6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      display: block;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .quiz-container {
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 20px 0;
+    }
+    .question {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .question p {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quiz-option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #2563eb;
+      transform: scale(0.98);
+    }
+    .score-area {
+      font-weight: 700;
+      margin-top: 18px;
+      background: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    hr {
+      margin: 18px 0;
+      border-color: #eef2ff;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+    .diagram {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-list {
+      background: #f1f5f9;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .card-module { padding: 20px; }
+      .sidebar { position: relative; top: 0; margin-bottom: 10px; }
+      .two-columns { flex-direction: column; }
+      .header { padding: 24px 20px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-hashtag"></i> Hashing: Hash Table & Hash Function</h1>
+    <p>Materi lengkap Hashing dari dasar hingga mahir: Hash Function, Collision Handling (Linear Probing, Quadratic Probing, Chaining), Load Factor, Rehashing, dan implementasi Hash Table. Referensi dari W3School & GeeksforGeeks.</p>
+    <div class="tags">
+      <span class="tag"><i class="fas fa-chart-line"></i> O(1) rata-rata</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Chaining</span>
+      <span class="tag"><i class="fas fa-code-branch"></i> Open Addressing</span>
+      <span class="tag"><i class="fas fa-code"></i> Python/JS</span>
+      <span class="tag"><i class="fas fa-mobile-alt"></i> Responsive</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <aside class="sidebar">
+      <h3><i class="fas fa-compass"></i> Navigasi</h3>
+      <nav>
+        <a href="#pengertian"><i class="fas fa-book-open"></i> Pengertian Hashing</a>
+        <a href="#hash-function"><i class="fas fa-function"></i> Hash Function</a>
+        <a href="#hash-table"><i class="fas fa-table"></i> Hash Table</a>
+        <a href="#collision"><i class="fas fa-bolt"></i> Collision</a>
+        <a href="#linear-probing"><i class="fas fa-arrow-right"></i> Linear Probing</a>
+        <a href="#quadratic-probing"><i class="fas fa-chart-line"></i> Quadratic Probing</a>
+        <a href="#double-hashing"><i class="fas fa-double"></i> Double Hashing</a>
+        <a href="#chaining"><i class="fas fa-link"></i> Chaining</a>
+        <a href="#load-factor"><i class="fas fa-chart-simple"></i> Load Factor & Rehashing</a>
+        <a href="#implementasi"><i class="fas fa-laptop-code"></i> Implementasi</a>
+        <a href="#hash-string"><i class="fas fa-font"></i> Hashing String</a>
+        <a href="#cryptographic"><i class="fas fa-lock"></i> Cryptographic Hashing</a>
+        <a href="#perbandingan"><i class="fas fa-chart-gantt"></i> Perbandingan Metode</a>
+        <a href="#studi-kasus"><i class="fas fa-folder-open"></i> Studi Kasus</a>
+        <a href="#latihan"><i class="fas fa-pencil-alt"></i> Latihan</a>
+        <a href="#quiz-section"><i class="fas fa-puzzle-piece"></i> Kuis</a>
+        <a href="#jawaban"><i class="fas fa-check-double"></i> Jawaban</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. Pengertian -->
+      <div id="pengertian" class="card-module">
+        <h2><i class="fas fa-book-open"></i> 1. Pengertian Hashing</h2>
+        <p><strong>Hashing</strong> adalah teknik yang digunakan untuk mengubah data (key) menjadi nilai unik (hash value) yang berfungsi sebagai indeks atau alamat dalam <strong>Hash Table</strong>. Tujuan utamanya adalah mempercepat proses pencarian, penyisipan, dan penghapusan data hingga rata-rata <strong>O(1)</strong>.</p>
+        <div class="diagram">
+        Ilustrasi Sederhana:
+        Key "Andi" → Hash Function → Index 5 → Data disimpan di index 5
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>📌 Referensi W3School:</strong> Hashing digunakan untuk mengimplementasikan struktur data seperti Dictionary (Python), Object/Map (JavaScript), dan HashMap (Java).</div>
+          <div class="info-card"><strong>📌 Referensi GeeksforGeeks:</strong> Hashing adalah salah satu teknik terpenting dalam ilmu komputer untuk pencarian data yang sangat cepat.</div>
+        </div>
+      </div>
+
+      <!-- 2. Hash Function -->
+      <div id="hash-function" class="card-module">
+        <h2><i class="fas fa-function"></i> 2. Hash Function (Fungsi Hash)</h2>
+        <p><strong>Hash Function</strong> adalah fungsi yang menerima input (key) dan menghasilkan output berupa indeks (biasanya integer) dalam rentang tertentu. Hash function yang baik harus:</p>
+        <ul>
+          <li><strong>Deterministik</strong> → Input yang sama selalu menghasilkan output yang sama</li>
+          <li><strong>Cepat</strong> → Proses perhitungan tidak lambat</li>
+          <li><strong>Uniform</strong> → Mendistribusikan key secara merata ke seluruh tabel</li>
+          <li><strong>Collision-resistant</strong> → Meminimalkan kemungkinan dua key menghasilkan hash yang sama</li>
+        </ul>
+        <h3>Jenis Hash Function</h3>
+        <div class="code-block">
+# 1. Division Method
+def hash_division(key, table_size):
+    return key % table_size
+
+# 2. Multiplication Method
+def hash_multiplication(key, table_size):
+    A = 0.6180339887  # konstanta golden ratio
+    return int(table_size * ((key * A) % 1))
+
+# 3. Mid-Square Method
+def hash_midsquare(key, table_size):
+    square = key * key
+    mid_digits = (square // 10) % 100
+    return mid_digits % table_size
+
+# 4. Folding Method
+def hash_folding(key, table_size):
+    # Memecah key menjadi beberapa bagian lalu dijumlahkan
+    parts = []
+    while key > 0:
+        parts.append(key % 100)
+        key //= 100
+    return sum(parts) % table_size
+        </div>
+      </div>
+
+      <!-- 3. Hash Table -->
+      <div id="hash-table" class="card-module">
+        <h2><i class="fas fa-table"></i> 3. Hash Table</h2>
+        <p><strong>Hash Table</strong> adalah struktur data yang mengimplementasikan associative array (pasangan key-value). Hash Table menggunakan hash function untuk menentukan lokasi penyimpanan key.</p>
+        <div class="diagram">
+        Hash Table dengan ukuran 11:
+        Index:  0    1    2    3    4    5    6    7    8    9   10
+        Value: [None, None, None, None, None, None, None, None, None, None, None]
+        </div>
+        <div class="step-list">
+          <strong>🔑 Operasi Dasar Hash Table:</strong><br>
+          • Insert (key, value) → menyimpan data<br>
+          • Search (key) → mencari data berdasarkan key<br>
+          • Delete (key) → menghapus data berdasarkan key
+        </div>
+      </div>
+
+      <!-- 4. Collision -->
+      <div id="collision" class="card-module">
+        <h2><i class="fas fa-bolt"></i> 4. Collision (Tabrakan)</h2>
+        <p><strong>Collision</strong> terjadi ketika dua key yang berbeda menghasilkan hash value (indeks) yang sama. Collision tidak dapat dihindari 100% karena jumlah kemungkinan key lebih besar dari ukuran tabel (pigeonhole principle).</p>
+        <div class="diagram">
+        Contoh Collision:
+        Key 77 → 77 % 11 = 0 → disimpan di index 0
+        Key 88 → 88 % 11 = 0 → COLLISION! (index 0 sudah terisi)
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>⚠️ Penyebab Collision:</strong> Ukuran tabel terbatas, hash function kurang baik, terlalu banyak data.</div>
+          <div class="info-card"><strong>🛠️ Solusi Collision:</strong> Open Addressing (Linear Probing, Quadratic Probing, Double Hashing) atau Chaining (Separate Chaining).</div>
+        </div>
+      </div>
+
+      <!-- 5. Linear Probing -->
+      <div id="linear-probing" class="card-module">
+        <h2><i class="fas fa-arrow-right"></i> 5. Linear Probing</h2>
+        <p><strong>Linear Probing</strong> adalah teknik open addressing yang mencari slot kosong berikutnya secara linear (increment 1) ketika terjadi collision.</p>
+        <div class="code-block">
+def linear_probing_insert(table, key, table_size):
+    index = key % table_size
+    if table[index] is None:
+        table[index] = key
+    else:
+        i = 1
+        while table[(index + i) % table_size] is not None:
+            i += 1
+        table[(index + i) % table_size] = key
+        </div>
+        <div class="diagram">
+Contoh: key = 22, 33, 44 dengan table_size=11
+22→index0, 33→index1 (setelah probing), 44→index2
+Hasil: [22,33,44,None,...]
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Sederhana, mudah diimplementasikan.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Primary Clustering (data berkelompok), pencarian memburuk.</div>
+        </div>
+      </div>
+
+      <!-- 6. Quadratic Probing -->
+      <div id="quadratic-probing" class="card-module">
+        <h2><i class="fas fa-chart-line"></i> 6. Quadratic Probing</h2>
+        <p><strong>Quadratic Probing</strong> menggunakan lompatan kuadrat: h(k) + 1², h(k) + 2², h(k) + 3², ... untuk mengurangi clustering.</p>
+        <div class="code-block">
+def quadratic_probing_insert(table, key, table_size):
+    index = key % table_size
+    if table[index] is None:
+        table[index] = key
+    else:
+        i = 1
+        while table[(index + i*i) % table_size] is not None:
+            i += 1
+        table[(index + i*i) % table_size] = key
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Mengurangi primary clustering, distribusi lebih baik.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Secondary clustering, bisa infinite loop jika tabel tidak prima.</div>
+        </div>
+      </div>
+
+      <!-- 7. Double Hashing -->
+      <div id="double-hashing" class="card-module">
+        <h2><i class="fas fa-double"></i> 7. Double Hashing</h2>
+        <p><strong>Double Hashing</strong> menggunakan dua fungsi hash: h1(k) untuk indeks awal, dan h2(k) untuk step probing.</p>
+        <div class="code-block">
+def double_hashing_insert(table, key, table_size):
+    h1 = key % table_size
+    h2 = 1 + (key % (table_size - 1))  # h2 harus relatif prima dengan table_size
+    
+    index = h1
+    if table[index] is None:
+        table[index] = key
+    else:
+        i = 1
+        while table[(h1 + i * h2) % table_size] is not None:
+            i += 1
+        table[(h1 + i * h2) % table_size] = key
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Distribusi paling merata, mengurangi clustering.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Perhitungan lebih lambat, perlu dua fungsi hash.</div>
+        </div>
+      </div>
+
+      <!-- 8. Chaining -->
+      <div id="chaining" class="card-module">
+        <h2><i class="fas fa-link"></i> 8. Chaining (Separate Chaining)</h2>
+        <p><strong>Chaining</strong> adalah teknik collision handling dengan menyimpan beberapa data di slot yang sama menggunakan struktur data seperti linked list atau array.</p>
+        <div class="code-block">
+# Implementasi Chaining dengan list/array
+table = [[] for _ in range(11)]
+
+def chaining_insert(key):
+    index = key % 11
+    table[index].append(key)
+
+def chaining_search(key):
+    index = key % 11
+    return key in table[index]
+        </div>
+        <div class="diagram">
+Visual Chaining:
+Index 0 → [77, 88, 99]
+Index 1 → [12]
+Index 2 → [34, 56]
+...
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><strong>✅ Kelebihan:</strong> Tidak ada batasan slot, mudah diimplementasikan.</div>
+          <div class="info-card"><strong>❌ Kekurangan:</strong> Memori lebih boros, worst-case O(n) jika semua data masuk satu slot.</div>
+        </div>
+      </div>
+
+      <!-- 9. Load Factor & Rehashing -->
+      <div id="load-factor" class="card-module">
+        <h2><i class="fas fa-chart-simple"></i> 9. Load Factor & Rehashing</h2>
+        <p><strong>Load Factor (α)</strong> = jumlah elemen / ukuran tabel. Semakin tinggi load factor, semakin besar kemungkinan collision.</p>
+        <ul>
+          <li>α = 0.5 → 50% tabel terisi (baik untuk open addressing)</li>
+          <li>α = 0.75 → threshold umum untuk rehashing (Java HashMap menggunakan 0.75)</li>
+          <li>α = 1.0 → semua slot terisi (collision tinggi)</li>
+        </ul>
+        <p><strong>Rehashing</strong> adalah proses memperbesar ukuran tabel (biasanya 2x lipat) dan memasukkan ulang semua data dengan hash function baru ketika load factor melebihi threshold.</p>
+        <div class="code-block">
+def rehash(old_table):
+    new_size = len(old_table) * 2
+    new_table = [None] * new_size
+    for item in old_table:
+        if item is not None:
+            new_index = item % new_size
+            # handle collision di new_table
+            new_table[new_index] = item
+    return new_table
+        </div>
+      </div>
+
+      <!-- 10. Implementasi Hash Table Lengkap -->
+      <div id="implementasi" class="card-module">
+        <h2><i class="fas fa-laptop-code"></i> 10. Implementasi Hash Table (Python)</h2>
+        <div class="code-block">
+class HashTable:
+    def __init__(self, size=11):
+        self.size = size
+        self.table = [None] * size
+        self.load_factor_threshold = 0.75
+        self.count = 0
+    
+    def _hash(self, key):
+        return key % self.size
+    
+    def _rehash(self):
+        old_table = self.table
+        self.size *= 2
+        self.table = [None] * self.size
+        self.count = 0
+        for item in old_table:
+            if item is not None:
+                self.insert(item)
+    
+    def insert(self, key):
+        if self.count / self.size >= self.load_factor_threshold:
+            self._rehash()
+        
+        index = self._hash(key)
+        if self.table[index] is None:
+            self.table[index] = key
+            self.count += 1
+        else:
+            # Linear probing
+            i = 1
+            while self.table[(index + i) % self.size] is not None:
+                i += 1
+            self.table[(index + i) % self.size] = key
+            self.count += 1
+    
+    def search(self, key):
+        index = self._hash(key)
+        if self.table[index] == key:
+            return index
+        else:
+            i = 1
+            while self.table[(index + i) % self.size] is not None:
+                if self.table[(index + i) % self.size] == key:
+                    return (index + i) % self.size
+                i += 1
+        return -1
+    
+    def delete(self, key):
+        index = self.search(key)
+        if index != -1:
+            self.table[index] = None
+            self.count -= 1
+            return True
+        return False
+    
+    def display(self):
+        for i, val in enumerate(self.table):
+            print(f"{i}: {val}")
+
+# Contoh penggunaan
+ht = HashTable()
+data = [54, 77, 88, 12, 34, 56, 90, 23, 67, 45, 78, 89]
+for d in data:
+    ht.insert(d)
+
+ht.display()
+print("Search 56:", ht.search(56))
+        </div>
+      </div>
+
+      <!-- 11. Hashing String -->
+      <div id="hash-string" class="card-module">
+        <h2><i class="fas fa-font"></i> 11. Hashing String</h2>
+        <div class="code-block">
+def hash_string(text, table_size=11):
+    total = 0
+    for char in text:
+        total += ord(char)  # ASCII value
+    return total % table_size
+
+# Hash function yang lebih baik (polynomial rolling hash)
+def polynomial_hash(text, table_size=11):
+    hash_val = 0
+    p = 31  # bilangan prima
+    for i, char in enumerate(text):
+        hash_val += ord(char) * (p ** i)
+    return hash_val % table_size
+
+# Contoh
+print(hash_string("Andi"))      # output: 412 % 11 = 5
+print(polynomial_hash("Andi"))  # output lebih baik distribusinya
+        </div>
+      </div>
+
+      <!-- 12. Cryptographic Hashing -->
+      <div id="cryptographic" class="card-module">
+        <h2><i class="fas fa-lock"></i> 12. Cryptographic Hashing</h2>
+        <p>Digunakan untuk keamanan data, password, dan integritas file. Contoh: MD5, SHA-1, SHA-256, SHA-512.</p>
+        <div class="info-grid">
+          <div class="info-card"><strong>🔐 MD5:</strong> 128-bit, cepat tapi sudah tidak aman (collision ditemukan).</div>
+          <div class="info-card"><strong>🔐 SHA-256:</strong> 256-bit, aman, digunakan di Bitcoin dan SSL/TLS.</div>
+          <div class="info-card"><strong>🔐 bcrypt:</strong> Dirancang untuk password, slow hash (tahan brute force).</div>
+        </div>
+        <div class="code-block">
+import hashlib
+
+text = "Hello World"
+md5_hash = hashlib.md5(text.encode()).hexdigest()
+sha256_hash = hashlib.sha256(text.encode()).hexdigest()
+
+print(f"MD5: {md5_hash}")
+print(f"SHA-256: {sha256_hash}")
+# Output MD5: b10a8db164e0754105b7a99be72e3fe5
+        </div>
+      </div>
+
+      <!-- 13. Perbandingan Metode -->
+      <div id="perbandingan" class="card-module">
+        <h2><i class="fas fa-chart-gantt"></i> 13. Perbandingan Collision Handling</h2>
+        <table>
+          <tr><th>Metode</th><th>Kecepatan</th><th>Memory</th><th>Clustering</th><th>Kompleksitas</th></tr>
+          <tr><td>Linear Probing</td><td>Cepat</td><td>Hemat</td><td>Primary (buruk)</td><td>O(1) avg, O(n) worst</td></tr>
+          <tr><td>Quadratic Probing</td><td>Sedang</td><td>Hemat</td><td>Secondary</td><td>O(1) avg, O(n) worst</td></tr>
+          <tr><td>Double Hashing</td><td>Lambat</td><td>Hemat</td><td>Minimal</td><td>O(1) avg, O(n) worst</td></tr>
+          <tr><td>Chaining</td><td>Cepat</td><td>Boros</td><td>Tidak ada</td><td>O(1) avg, O(n) worst</td></tr>
+        </table>
+      </div>
+
+      <!-- 14. Studi Kasus -->
+      <div id="studi-kasus" class="card-module">
+        <h2><i class="fas fa-folder-open"></i> 14. Studi Kasus Dunia Nyata</h2>
+        <div class="info-grid">
+          <div class="info-card"><strong>📖 Dictionary Python:</strong> Implementasi Hash Table untuk menyimpan key-value.</div>
+          <div class="info-card"><strong>🔑 Database Indexing:</strong> Hash index untuk pencarian cepat di database.</div>
+          <div class="info-card"><strong>🔐 Password Storage:</strong> Hashing password dengan bcrypt/SHA-256 sebelum disimpan.</div>
+          <div class="info-card"><strong>💨 Cache System:</strong> Browser cache, DNS cache menggunakan hash table.</div>
+          <div class="info-card"><strong>📝 Compiler:</strong> Symbol table untuk menyimpan identifier (variabel, fungsi).</div>
+          <div class="info-card"><strong>⚡ Blockchain:</strong> Cryptographic hashing untuk menghubungkan blok.</div>
+        </div>
+      </div>
+
+      <!-- 15. Latihan -->
+      <div id="latihan" class="card-module">
+        <h2><i class="fas fa-pencil-alt"></i> 15. Latihan Manual</h2>
+        <div class="step-list">
+          <p><strong>📝 Soal Latihan:</strong></p>
+          <ol>
+            <li>Dengan hash function h(k)=k%7 dan ukuran tabel 7, masukkan data: [50, 20, 54, 21, 15, 49] menggunakan Linear Probing. Tuliskan isi tabel akhir!</li>
+            <li>Dengan data yang sama, gunakan Chaining. Bagaimana hasilnya?</li>
+            <li>Apa itu load factor? Mengapa rehashing diperlukan?</li>
+            <li>Mengapa hash function yang baik harus uniform?</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 16. KUIS -->
+      <div id="quiz-section" class="card-module">
+        <h2><i class="fas fa-puzzle-piece"></i> 16. Kuis Interaktif</h2>
+        <div id="quizArea" class="quiz-container">
+          <div class="question" data-correct="B">
+            <p>1️⃣ Kompleksitas rata-rata search pada hash table yang baik adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> A. O(n)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> B. O(1)</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> C. O(log n)</label>
+          </div>
+          <div class="question" data-correct="C">
+            <p>2️⃣ Teknik manakah yang BUKAN termasuk Open Addressing?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> A. Linear Probing</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> B. Quadratic Probing</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> C. Chaining</label>
+          </div>
+          <div class="question" data-correct="A">
+            <p>3️⃣ Masalah Primary Clustering terjadi pada metode?</p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> A. Linear Probing</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> B. Quadratic Probing</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> C. Double Hashing</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>4️⃣ Load factor yang umum untuk melakukan rehashing adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q4" value="A"> A. 0.5</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="B"> B. 0.75</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="C"> C. 1.0</label>
+          </div>
+          <div class="question" data-correct="B">
+            <p>5️⃣ Fungsi hash untuk keamanan password yang direkomendasikan adalah?</p>
+            <label class="quiz-option"><input type="radio" name="q5" value="A"> A. MD5</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="B"> B. bcrypt / SHA-256</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="C"> C. Linear Probing</label>
+          </div>
+          <button id="submitQuiz">✅ Kirim Jawaban & Hitung Skor</button>
+          <div id="quizScore" class="score-area"></div>
+        </div>
+      </div>
+
+      <!-- 17. Jawaban -->
+      <div id="jawaban" class="card-module">
+        <h2><i class="fas fa-check-double"></i> 17. Jawaban & Pembahasan</h2>
+        <details><summary><strong>✅ No 1: O(1)</strong></summary><p>Hash table dengan hash function baik dan load factor rendah rata-rata O(1).</p></details>
+        <details><summary><strong>✅ No 2: Chaining</strong></summary><p>Chaining termasuk Separate Chaining, bukan Open Addressing.</p></details>
+        <details><summary><strong>✅ No 3: Linear Probing</strong></summary><p>Linear probing menyebabkan primary clustering (data berkelompok).</p></details>
+        <details><summary><strong>✅ No 4: 0.75</strong></summary><p>Java HashMap menggunakan load factor 0.75 untuk rehashing.</p></details>
+        <details><summary><strong>✅ No 5: bcrypt / SHA-256</strong></summary><p>MD5 sudah tidak aman, bcrypt dan SHA-256 direkomendasikan.</p></details>
+        <hr>
+        <p><strong>📌 Jawaban Latihan:</strong><br>
+        1. Linear Probing hasil: index0:49, 1:50, 2:15, 3:21, 4:54, 5:20, 6:None<br>
+        2. Chaining: index0:[49], 1:[50,15], 2:[], 3:[21], 4:[54], 5:[20], 6:[]<br>
+        3. Load factor = n/table_size, rehashing diperlukan untuk menjaga performa O(1)<br>
+        4. Uniform distribution meminimalkan collision dan menjaga performa.</p>
+      </div>
+      <footer><i class="fas fa-hashtag"></i> Hashing - Hash Table & Hash Function | Referensi W3School & GeeksforGeeks</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let total = document.querySelectorAll('.question').length;
+    let correct = 0;
+    const questions = document.querySelectorAll('.question');
+    for(let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const correctVal = q.getAttribute('data-correct');
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if(selected && selected.value === correctVal) correct++;
+    }
+    const percent = (correct / total) * 100;
+    const scoreDiv = document.getElementById('quizScore');
+    if(percent === 100) scoreDiv.innerHTML = `<span style="color:#16a34a;">🎉 Sempurna! ${correct}/${total} (${percent}%) 🎉</span>`;
+    else if(percent >= 60) scoreDiv.innerHTML = `<span style="color:#eab308;">👍 Bagus! Skor ${correct}/${total} (${percent}%)</span>`;
+    else scoreDiv.innerHTML = `<span style="color:#dc2626;">📚 Skor ${correct}/${total} (${percent}%) - Review lagi materi!</span>`;
+  });
+</script>
+</body>
+</html>
